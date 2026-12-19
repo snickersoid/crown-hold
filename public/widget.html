@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CROWN live</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--gold:#e9c46a;--gold2:#f7e2a0;--ink:#080d1f;--txt:#efeee7;--mut:#9aa0b6;--ok:#7fd9a4;--bad:#ff8f7a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:var(--txt);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:radial-gradient(900px 400px at 85% -10%,rgba(233,196,106,.18),transparent),linear-gradient(180deg,#0b1130,#080d1f);min-height:100vh;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px}.top img{width:48px;height:48px;border-radius:50%}
+h1{margin:0;font-size:22px;color:var(--gold2)}.sub{color:var(--mut);font-size:13px}
+.live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(127,217,164,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(127,217,164,0)}100%{box-shadow:0 0 0 0 rgba(127,217,164,0)}}
+.price{margin:18px 0 4px;font-size:44px;font-weight:800;letter-spacing:-.5px}.gram{color:var(--gold);font-size:17px}
+.chg{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:99px;font-weight:700;border:1px solid}
+.up{color:var(--ok);border-color:var(--ok);background:rgba(127,217,164,.12)}.dn{color:var(--bad);border-color:var(--bad);background:rgba(255,143,122,.12)}
+.tabs{display:flex;gap:8px;margin:18px 0 8px}.tabs button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;cursor:pointer}
+.tabs button.on{color:var(--ink);background:var(--gold);border-color:var(--gold);font-weight:700}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}svg{width:100%;height:170px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.t span{display:block;color:var(--mut);font-size:12px}.t b{font-size:19px}.t em{display:block;font-style:normal;color:var(--gold);font-size:12px;margin-top:2px}
+.btns{display:flex;gap:10px;margin-top:16px}.btns a{flex:1;text-align:center;padding:13px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid var(--gold);color:var(--gold)}
+.btns a.m{background:var(--gold);color:var(--ink)}
+.foot{margin-top:14px;text-align:center;color:var(--mut);font-size:12px}
+</style></head><body>
+<div class="top"><img src="coin.png" alt=""><div><h1>CROWN</h1><div class="sub">пул DeDust · CROWN / GRAM</div></div><div class="live"><i></i><span id="ago">...</span></div></div>
+<div class="price" id="usd">...</div><div class="gram" id="gram"></div><span class="chg" id="chg"></span>
+<div class="tabs" id="tabs"><button data-p="24h" class="on">24 часа</button><button data-p="7d">7 дней</button><button data-p="30d">30 дней</button></div>
+<div class="chart"><svg id="svg" viewBox="0 0 340 170" preserveAspectRatio="none"></svg></div>
+<div class="grid" id="grid"></div>
+<div class="btns"><a class="m" id="buy" href="#">Купить</a><a id="air" href="#">Airdrop</a></div>
+<div class="foot">Обновляется само каждую минуту · данные: GeckoTerminal, блокчейн TON</div>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();}
+const T='EQAU00W6spteZHUV6UijgGkUXLT1ZP6E5NcDCYiUsGjtLzBs';
+const $=s=>document.querySelector(s);let D=null,P='24h';
+const ru=s=>String(s).replace('.',',');const num=(n,d=0)=>ru(Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/,/g,' '));
+const short=n=>n>=1e6?ru((n/1e6).toFixed(1))+' млн':n>=1e4?ru((n/1e3).toFixed(1))+' тыс':num(n);
+const price=n=>ru(n.toFixed(n>=1?2:Math.min(8,3-Math.floor(Math.log10(n)))));
+function open(u){if(tg)tg.openLink(u);else location.href=u}
+$('#buy').onclick=e=>{e.preventDefault();open('https://dedust.io/swap/TON/'+T)};
+$('#air').onclick=e=>{e.preventDefault();location.href='r2.html'};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;P=b.dataset.p;[...$('#tabs').children].forEach(x=>x.classList.toggle('on',x===b));draw()};
+function draw(){
+  const s=(D&&D.series&&D.series[P])||[];const svg=$('#svg');if(s.length<2){svg.innerHTML='';return}
+  const W=340,H=170,pad=8,lo0=Math.min(...s),hi0=Math.max(...s),r=(hi0-lo0)||1e-9,lo=lo0-r*.12,hi=hi0+r*.12;
+  const X=i=>pad+(W-2*pad)*i/(s.length-1),Y=v=>H-pad-(H-2*pad)*(v-lo)/(hi-lo);
+  const pts=s.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1));
+  let g='';for(let k=0;k<4;k++){const y=pad+(H-2*pad)*k/3;g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.08)"/>`}
+  svg.innerHTML=g+`<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c46a" stop-opacity=".35"/><stop offset="1" stop-color="#e9c46a" stop-opacity="0"/></linearGradient></defs>
+  <polygon points="${pts.join(' ')} ${X(s.length-1)},${H} ${X(0)},${H}" fill="url(#f)"/><polyline points="${pts.join(' ')}" fill="none" stroke="#e9c46a" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+  <circle cx="${X(s.length-1)}" cy="${Y(s[s.length-1])}" r="4" fill="#f7e2a0"/>
+  <text x="${W-4}" y="14" text-anchor="end" fill="#9aa0b6" font-size="10">${ru(hi0.toFixed(5))} GRAM</text><text x="${W-4}" y="${H-4}" text-anchor="end" fill="#9aa0b6" font-size="10">${ru(lo0.toFixed(5))}</text>`;
+}
+function show(){
+  if(!D)return;$('#usd').textContent='$'+price(D.usd);$('#gram').textContent=ru(D.gram.toFixed(6))+' GRAM';
+  const c=$('#chg');c.textContent=(D.ch24>=0?'▲ +':'▼ ')+ru(D.ch24.toFixed(2))+'% за 24 ч';c.className='chg '+(D.ch24>=0?'up':'dn');
+  $('#grid').innerHTML=[['Сожжено',num(D.burned),ru((D.burned/D.emission*100).toFixed(1))+'% эмиссии'],['Держатели',num(D.holders),''],['Ликвидность','$'+num(D.liq),''],['Объём за 24 ч','$'+num(D.vol24),(D.tx24.buys||0)+' покупок / '+(D.tx24.sells||0)+' продаж'],['В обращении',short(D.supply)+' CROWN',''],['Капитализация','$'+short(D.supply*D.usd),'']].map(x=>`<div class="t"><span>${x[0]}</span><b>${x[1]}</b>${x[2]?`<em>${x[2]}</em>`:''}</div>`).join('');
+  draw();ago();
+}
+function ago(){if(!D)return;const m=Math.max(0,Math.round((Date.now()-D.at)/60000));$('#ago').textContent=m<1?'только что':m+' мин назад'}
+async function load(){try{const r=await fetch('widget-data.json?t='+Date.now(),{cache:'no-store'});D=await r.json();show()}catch(e){$('#ago').textContent='нет данных'}}
+load();setInterval(load,60000);setInterval(ago,15000);
+</script></body></html>

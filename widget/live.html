@@ -1,0 +1,67 @@
+<style>
+body{margin:0;padding:14px 16px 16px;background:linear-gradient(160deg,#241c0f,#0d0b07 70%);color:#f4e8c8;font:14px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;border-top:2px solid #e9b73a}
+.r{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:.06em;color:#f5c542}
+.lv{font-size:11px;font-weight:600;color:#8d826a;letter-spacing:0}
+.lv i{display:inline-block;width:6px;height:6px;margin-right:4px;border-radius:50%;background:#3cc56b}
+.tg{display:flex;background:#1c170d;border-radius:10px;padding:2px}
+.tg b{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;color:#8d826a}
+.tg b.on{background:#f5c542;color:#1a1305}
+#px{margin-top:12px;font-size:32px;font-weight:700;letter-spacing:-.02em;color:#fff3cf}
+.s{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:#8d826a}
+#ch{padding:2px 8px;border-radius:8px;font-weight:700;background:#1c170d}
+.up{color:#3cc56b}.dn{color:#ff6b5e}
+#sv{display:block;width:100%;height:64px;margin-top:10px}
+#ln{fill:none;stroke:#f5c542;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.g{display:flex;gap:8px;margin-top:12px}
+.g div{flex:1;padding:8px 10px;border-radius:12px;background:#1c170d;min-width:0}
+.g span{display:block;font-size:11px;color:#8d826a}
+.g b{display:block;margin-top:2px;font-size:15px;color:#f4e8c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mn{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:#1c170d;font-size:13px;line-height:1.55}
+#mn b{color:#f5c542}
+#bt{margin-top:12px;width:100%;padding:10px;border:0;border-radius:12px;background:linear-gradient(180deg,#f7cf5b,#d99a1e);color:#1a1305;font:700 14px system-ui,sans-serif}
+#bt:active{opacity:.8}
+#ft{margin-top:10px;font-size:11px;color:#8d826a}
+</style>
+<div class="r"><div class="lg"><svg width="22" height="18" viewBox="0 0 22 18"><path d="M1 16 2 5l5 5 4-8 4 8 5-5 1 11z" fill="#f5c542"/></svg>CROWN</div><div class="r"><span class="lv"><i></i>live</span><div class="tg"><b id="p24">24ч</b><b id="p7">7д</b></div></div></div>
+<div id="px">…</div>
+<div class="s"><span id="ch">·</span><span id="gm"></span></div>
+<svg id="sv" viewBox="0 0 300 64" preserveAspectRatio="none"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c542" stop-opacity=".35"/><stop offset="1" stop-color="#f5c542" stop-opacity="0"/></linearGradient></defs><path id="ar" fill="url(#gd)"/><path id="ln"/></svg>
+<div class="g"><div><span>Сожжено</span><b id="bn"></b></div><div><span>Держатели</span><b id="hd"></b></div><div><span>Ликвидность</span><b id="lq"></b></div></div>
+<div id="mn"></div>
+<button id="bt">⛏ Моя шахта</button>
+<div id="ft"></div>
+<script>
+const T=window.TelegramWidget,$=i=>document.getElementById(i);
+let P='24',R=-1,M=0,ls;
+try{P=localStorage.getItem('p')||'24'}catch(e){}
+const D=()=>{try{return JSON.parse(T.publicData)}catch(e){return null}};
+function draw(){
+  const d=D();
+  $('p24').className=P=='24'?'on':'';$('p7').className=P=='7'?'on':'';
+  if(!d)return;
+  R=d.r;
+  const c=P=='24'?d.c:d.d;
+  $('px').textContent=d.u;$('gm').textContent=d.g+' GRAM';
+  $('ch').textContent=(c>=0?'▲ +':'▼ ')+c.toFixed(2).replace('.',',')+'%';$('ch').className=c>=0?'up':'dn';
+  $('bn').textContent=d.b;$('hd').textContent=d.n;$('lq').textContent=d.l;
+  $('ft').textContent='Обновлено '+d.t+' МСК · данные: блокчейн TON';
+  const v=(P=='24'?d.s:d.w||'').match(/../g)||[];
+  if(v.length>1){const W=300,H=64,n=v.length,p=v.map((x,i)=>[(i*W/(n-1)).toFixed(1),(H-4-x/99*(H-8)).toFixed(1)]),l='M'+p.map(a=>a.join(' ')).join('L');
+    $('ln').setAttribute('d',l);$('ar').setAttribute('d',l+'L'+W+' '+H+'L0 '+H+'Z')}
+}
+function mine(){
+  const m=$('mn'),b=$('bt');
+  if(M){M=0;m.style.display='none';b.textContent='⛏ Моя шахта';return}
+  b.textContent='Загружаю…';
+  T.request('mine').then(a=>{
+    const x=JSON.parse(a.result);M=1;
+    m.innerHTML=x.e?x.e:'Выплачено: <b>'+x.a+' CROWN</b> ('+x.k+')<br>Золото <b>'+x.g+'</b> · руда <b>'+x.o+'</b><br>К расчёту: <b>'+x.c+' CROWN</b>'+(x.z?'<br>Последняя выплата: '+x.z:'');
+    m.style.display='block';b.textContent='Скрыть шахту'
+  },e=>{b.textContent='⛏ Моя шахта';m.textContent='Не вышло: '+e.code;m.style.display='block'});
+}
+$('p24').onclick=()=>{P='24';try{localStorage.setItem('p',P)}catch(e){}draw()};
+$('p7').onclick=()=>{P='7';try{localStorage.setItem('p',P)}catch(e){}draw()};
+$('bt').onclick=mine;
+if(T){T.onEvent('publicDataChanged',()=>{const d=D();if(d&&d.r>=R)draw()});T.watchPublicData();draw();T.ready()}
+</script>

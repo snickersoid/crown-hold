@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>CROWN Holders Airdrop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script>/* 06.11: раунд 2 идёт — главная ведёт на него; раунд 1 открывается с ?r1=1 */ if(!/[?&]r1=1/.test(location.search)){location.replace('r2.html'+location.hash)}</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@2/dist/tonconnect-ui.min.js"></script>
+<style>
+:root{--gold:#e9c46a;--gold2:#f7e2a0;--gold3:#b9852f;--ink:#080d1f;--card:rgba(13,19,40,.78);--line:rgba(233,196,106,.18);--line2:rgba(255,255,255,.09);--txt:#efeee7;--mut:#9aa0b6;--ok:#7fd9a4;--bad:#ff8f7a;--serif:"Playfair Display",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--txt);font:13.5px/1.45 var(--sans);overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+#bg{position:fixed;inset:0;background:radial-gradient(80% 42% at 50% 0%,rgba(233,196,106,.22),transparent 70%),radial-gradient(60% 40% at 85% 75%,rgba(120,90,220,.12),transparent 70%),linear-gradient(180deg,#0b1230,#080d1f 55%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#app{position:relative;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wrap{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px}
+.me{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.ava{width:36px;height:36px;border-radius:50%;flex:none;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid var(--line);display:grid;place-items:center;font-weight:700}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.me{overflow:hidden}.nm{min-width:0;overflow:hidden}.nm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm span{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{flex:none;border:1px solid var(--line2);background:rgba(0,0,0,.25);color:var(--mut);border-radius:999px;padding:6px 10px;font-weight:700;font-size:12px}
+#tcbtn{min-height:36px;flex:none}
+.hero{text-align:center;margin:8px 0 14px}
+.coin{position:relative;width:118px;height:118px;margin:0 auto 2px}
+.coin:before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(233,196,106,.6),transparent 68%);filter:blur(16px);animation:glow 4s ease-in-out infinite}
+.coin img{position:relative;width:100%;height:100%;object-fit:contain;animation:spin 7s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes spin{0%,100%{transform:translateY(0) rotateY(0)}25%{transform:translateY(-6px) rotateY(18deg)}50%{transform:translateY(0) rotateY(0)}75%{transform:translateY(-6px) rotateY(-18deg)}}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--gold);letter-spacing:1.8px;text-transform:uppercase}
+.kick:before,.kick:after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.kick:after{transform:scaleX(-1)}
+h1{margin:3px 0 4px;font:800 27px/1.12 var(--serif);background:linear-gradient(100deg,var(--gold3),var(--gold2) 30%,#fff6d6 50%,var(--gold2) 70%,var(--gold3));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.sub{color:#c9c7bd;margin:0 16px;font-size:13.5px}
+.box{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-top:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.box h3{margin:0 0 6px;font:800 16.5px var(--serif);color:var(--gold2)}
+.box p{margin:0 0 8px;color:#cfcdc2;font-size:12.8px}
+.sec{font:800 17px var(--serif);color:var(--gold2);margin:18px 2px 2px}
+.secn{color:var(--mut);font-size:12.5px;margin:0 2px 8px}
+.pl{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pl b{font:800 26px/1 var(--serif);color:#fff;white-space:nowrap}.pl b small{font:700 12px var(--sans);color:var(--gold);margin-left:4px}
+.pl span{color:var(--mut);font-size:12px;text-align:right}
+.bar{height:9px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden;margin:10px 0 8px;position:relative}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .8s;position:relative;overflow:hidden}
+.bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 2.6s linear infinite}
+@keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.pn{font-size:12px;color:var(--mut)}.pn b{color:var(--txt)}
+/* когда закончится */
+.endb{border-color:var(--line)}
+.endb ul{margin:0 0 4px;padding:0;list-style:none}
+.endb li{position:relative;padding:3px 0 3px 22px;font-size:13px;color:#dcdacf}
+.endb li:before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.endb .or{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);padding-left:22px}
+.cdl{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);text-align:center;margin-top:12px}
+.cd{display:flex;justify-content:center;gap:7px;margin:7px 0 4px}
+.cd div{width:62px;padding:8px 0 6px;border-radius:12px;background:linear-gradient(180deg,rgba(26,34,66,.95),rgba(10,15,34,.95));border:1px solid var(--line);text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 18px rgba(0,0,0,.35)}
+.cd b{display:block;font:800 24px/1 var(--serif);color:var(--gold2);font-variant-numeric:tabular-nums}
+.cd b.fl{animation:flip .45s ease}
+@keyframes flip{0%{transform:translateY(-55%);opacity:0}100%{transform:none;opacity:1}}
+.cd span{font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+.note{text-align:center;font-size:12px;color:var(--mut);margin-top:8px}
+/* предложения */
+.of{position:relative;border-radius:18px;padding:1px;margin-top:10px;background:linear-gradient(160deg,var(--c),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04) 60%,var(--c));box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 24px -8px var(--c)}
+.ofi{position:relative;border-radius:17px;background:linear-gradient(180deg,rgba(22,30,60,.97),rgba(10,15,33,.98));padding:14px;overflow:hidden}
+.ofi:before{content:"";position:absolute;inset:0 0 auto 0;height:80px;background:radial-gradient(70% 100% at 50% 0%,var(--c),transparent 72%);opacity:.18;pointer-events:none}
+.of.top .ofi:after{content:"";position:absolute;top:-60%;left:-70%;width:50%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,240,190,.14),transparent);transform:rotate(18deg);animation:sweep 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,55%{left:-70%}100%{left:140%}}
+.oh{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
+.oh .pay{font-size:12px;color:var(--mut)}.oh .pay b{display:block;font:800 23px/1.05 var(--serif);color:#fff}.oh .pay b small{font:700 12px var(--sans);color:var(--gold);margin-left:4px}
+.x2{font:800 24px/1 var(--serif);color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:12px;padding:8px 12px;box-shadow:0 6px 16px rgba(233,196,106,.3);text-align:center}
+.x2 small{display:block;font:700 9px var(--sans);letter-spacing:.8px;text-transform:uppercase;margin-top:2px}
+.sum{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;align-items:center;gap:6px;margin:13px 0 10px;text-align:center}
+.sum div{background:rgba(0,0,0,.3);border:1px solid var(--line2);border-radius:11px;padding:8px 2px}
+.sum div b{display:block;font:800 16px var(--serif);font-variant-numeric:tabular-nums}.sum div span{font-size:10.5px;color:var(--mut)}
+.sum .bn b{color:var(--ok)}.sum .tt{border-color:var(--c);background:rgba(233,196,106,.1)}.sum .tt b{color:var(--gold2);font-size:19px}
+.sum i{font-style:normal;color:var(--mut);font-weight:800}
+.when{font-size:12px;color:#cfcdc2;text-align:center;margin-bottom:8px}.when b{color:var(--gold2)}
+.fee{font-size:11.5px;color:var(--mut);text-align:center;margin:0 4px 10px;line-height:1.4}.fee b{color:#cfcdc2}
+.buy{position:relative;display:block;width:100%;border:0;border-radius:12px;padding:13px 8px;font-weight:800;font-size:15px;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#cf9c3c);box-shadow:0 8px 20px rgba(233,196,106,.24),inset 0 1px 0 rgba(255,255,255,.55);overflow:hidden;transition:transform .12s}
+.buy:active{transform:scale(.98)}
+.buy:after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sh 3.4s ease-in-out infinite}
+@keyframes sh{0%,60%{left:-40%}100%{left:130%}}
+.buy:disabled{filter:grayscale(.6);opacity:.55}
+.donetag{text-align:center;font-weight:800;padding:11px;border-radius:12px;background:rgba(63,174,108,.14);border:1px solid rgba(63,174,108,.42);color:var(--ok)}
+.mine{border-color:var(--line)}
+.big{text-align:center;margin:4px 0 2px}.big span{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.big b{font:800 34px/1.1 var(--serif);color:var(--gold2);text-shadow:0 0 18px rgba(233,196,106,.35)}.big b small{font:700 14px var(--sans);color:var(--gold);margin-left:5px}
+.st{text-align:center;font-weight:800;padding:9px;border-radius:10px;margin-bottom:10px}
+.st.hold{background:rgba(233,196,106,.12);color:var(--gold2);border:1px solid var(--line)}
+.st.ready{background:rgba(63,174,108,.16);color:var(--ok);border:1px solid rgba(63,174,108,.45)}
+.st.void{background:rgba(255,143,122,.12);color:var(--bad);border:1px solid rgba(255,143,122,.4)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.row:last-child{border-bottom:0}.row span{color:var(--mut)}.row b{text-align:right}
+.keep{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,157,107,.08);border:1px solid rgba(255,157,107,.35);font-size:12.5px;color:#f1d6c6}
+.keep b{color:#ffcfa8}
+.task{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line2)}.task:last-child{border-bottom:0}
+.task .t{flex:1;min-width:0}.task .t b{display:block;font-size:13.5px;font-weight:600}
+.chips{display:flex;gap:5px;margin-top:3px;flex-wrap:wrap}.chips i{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(63,174,108,.15);color:var(--ok)}.chips i+i{background:rgba(233,196,106,.14);color:var(--gold2)}
+.b{border:1px solid var(--line2);background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.b.go{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1606;border:0}
+.b.ok{background:rgba(63,174,108,.18);border-color:rgba(63,174,108,.5);color:var(--ok)}
+.fr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 10px}
+.fr div{background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:12px;padding:9px 4px;text-align:center}
+.fr b{display:block;font:800 20px var(--serif)}.fr span{font-size:10.5px;color:var(--mut)}
+.link{background:rgba(0,0,0,.32);border:1px dashed rgba(233,196,106,.35);border-radius:10px;padding:9px 10px;font-size:12px;color:#c9d4ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ol{margin:0;padding-left:20px;color:#cfcdc2;font-size:12.8px}ol li{margin:5px 0}
+.disc{color:var(--mut);font-size:11px;line-height:1.45;padding:12px 4px 0}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0;position:relative}
+.how div{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:13px;padding:10px 4px 8px;text-align:center}
+.how div:not(:last-child):after{content:"›";position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:800;z-index:1}
+.how i{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 5px;border-radius:50%;font-style:normal;font-weight:800;font-size:12.5px;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.how b{display:block;font-size:11.5px;line-height:1.25}.how span{display:block;font-size:10px;color:var(--mut);line-height:1.25;margin-top:2px}
+.howbtn{display:block;width:100%;margin-top:7px;border:1px solid var(--line);background:rgba(233,196,106,.08);color:var(--gold2);border-radius:11px;padding:9px;font-weight:700;font-size:12.5px}
+#wz{position:fixed;inset:0;z-index:45;background:rgba(4,6,14,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+#wz.on{display:flex}
+.wzc{width:100%;max-width:400px;background:linear-gradient(180deg,#18214a,#0d1228);border:1px solid var(--line);border-radius:22px;padding:20px 18px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:wzin .3s ease}
+@keyframes wzin{from{transform:translateY(20px) scale(.97);opacity:0}}
+.wzn{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:800}
+.wzc h2{margin:4px 0 6px;font:800 22px/1.15 var(--serif);color:var(--gold2)}
+.wzc p{margin:0 0 6px;color:#d5d3c8;font-size:13.5px;line-height:1.5}
+.wzv{height:132px;display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 10px}
+.wzv img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));animation:spin 7s ease-in-out infinite}
+.wzv .chip{background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:13px;padding:10px 12px;min-width:74px}
+.wzv .chip b{display:block;font:800 21px var(--serif)}.wzv .chip span{font-size:10.5px;color:var(--mut)}
+.wzv .chip.g b{color:var(--ok)}.wzv .chip.t{border-color:var(--gold);background:rgba(233,196,106,.12)}.wzv .chip.t b{color:var(--gold2)}
+.wzv em{font-style:normal;font-weight:800;color:var(--gold);font-size:20px}
+.wzv .ic{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.2),rgba(255,255,255,.03));border:1px solid var(--line)}
+.wzl{text-align:left;margin:0 auto;max-width:320px;padding:0;list-style:none}
+.wzl li{position:relative;padding:4px 0 4px 22px;font-size:13px;color:#d5d3c8}
+.wzl li:before{content:"";position:absolute;left:4px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.wzd{display:flex;justify-content:center;gap:6px;margin:12px 0}.wzd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:.2s}.wzd i.on{width:18px;border-radius:4px;background:var(--gold)}
+.wzb{display:grid;grid-template-columns:auto 1fr;gap:8px}.wzb .b{padding:12px 14px}.wzb .buy{margin:0}
+.spin{width:26px;height:26px;border:3px solid rgba(255,255,255,.14);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;margin:8px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wait{text-align:center;padding:10px;border-radius:12px;background:rgba(233,196,106,.08);border:1px solid var(--line);margin-top:10px;font-size:12.8px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:#000e;border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.wrap{padding-left:12px;padding-right:12px}
+.hero{margin:4px 0 10px}.coin{width:84px;height:84px}h1{font-size:23px;margin:2px 0 3px}.sub{font-size:12.8px;margin:0 10px}.kick{font-size:11px}
+.box{padding:11px 12px;margin-top:8px;border-radius:14px}.box h3{font-size:15px;margin-bottom:4px}
+.sec{font-size:15.5px;margin:14px 2px 1px}.secn{font-size:12px;margin-bottom:6px}
+.how{margin-top:8px;gap:5px}.how div{padding:7px 3px 6px;border-radius:11px}.how i{width:22px;height:22px;font-size:11.5px;margin-bottom:3px}.how b{font-size:11px}.how span{font-size:9.5px}
+.howbtn{padding:7px;margin-top:6px;font-size:12px}
+.pl b{font-size:22px}.bar{height:7px;margin:8px 0 6px}
+.endb li{font-size:12.5px;padding:2px 0 2px 20px}.endb li:before{top:8px}.note{font-size:11.5px;margin-top:6px}
+.cd div{width:56px;padding:6px 0 5px;border-radius:10px}.cd b{font-size:21px}.cd span{font-size:9px}.cdl{margin-top:9px}
+.of{margin-top:8px;border-radius:16px}.ofi{padding:11px 12px;border-radius:15px}
+.oh .pay b{font-size:20px}.x2{font-size:20px;padding:6px 10px;border-radius:10px}.x2 small{font-size:8.5px}
+.sum{margin:9px 0 7px;gap:5px}.sum div{padding:6px 2px;border-radius:10px}.sum div b{font-size:15px}.sum .tt b{font-size:17px}.sum div span{font-size:10px}
+.when{font-size:11.8px;margin-bottom:5px}.fee{font-size:10.8px;margin:0 2px 8px;line-height:1.35}
+.buy{padding:11px 8px;font-size:14.5px;border-radius:11px}
+.big b{font-size:29px}.task{padding:7px 0}.task .t b{font-size:13px}.fr div{padding:7px 4px}.fr b{font-size:18px}
+ol{font-size:12.3px}ol li{margin:4px 0}
+.tok{display:flex;align-items:center;gap:10px}.tok img{width:34px;height:34px;flex:none}
+.tok b{display:block;font-size:13px}.tok span{display:block;font-size:11.5px;color:var(--mut);line-height:1.35}
+.lnk{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.lnk a{font-size:11.5px;font-weight:700;color:var(--gold2);text-decoration:none;border:1px solid var(--line);background:rgba(233,196,106,.07);border-radius:999px;padding:4px 10px}
+.own{margin-top:8px;font-size:11.8px;color:#cfcdc2;border-top:1px solid var(--line2);padding-top:8px}
+.live{position:relative;border-radius:16px;padding:1px;margin-top:8px;background:linear-gradient(140deg,rgba(233,196,106,.7),rgba(255,255,255,.05) 35%,rgba(127,217,164,.5));overflow:hidden}
+.live.rst{animation:rst 1.2s ease}
+@keyframes rst{0%{box-shadow:0 0 0 0 rgba(233,196,106,.9)}40%{box-shadow:0 0 0 12px rgba(233,196,106,0),0 0 40px rgba(233,196,106,.7)}100%{box-shadow:0 0 0 0 rgba(233,196,106,0)}}
+.livei{border-radius:15px;background:linear-gradient(180deg,rgba(20,27,56,.97),rgba(9,13,30,.98));padding:11px 12px}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:var(--ok)}
+.lv i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(127,217,164,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,217,164,.7)}70%{box-shadow:0 0 0 9px rgba(127,217,164,0)}100%{box-shadow:0 0 0 0 rgba(127,217,164,0)}}
+.lh span{font-size:11.5px;color:var(--mut)}
+.lt{text-align:center;font:800 14.5px var(--serif);color:var(--gold2);margin:8px 0 0}
+.live .cd{margin:6px 0 6px}.live .cd b.rs{animation:rs .9s ease}
+@keyframes rs{0%{transform:scale(1.5);color:#fff;text-shadow:0 0 18px #fff}100%{transform:none}}
+.tb{height:5px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden}
+.tb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ff8f7a,var(--gold),var(--ok));background-size:480px 100%;transition:width 1s linear}
+.lnote{text-align:center;font-size:11.5px;color:var(--mut);margin-top:6px}
+.feed{margin-top:9px;border-top:1px solid var(--line2);padding-top:7px;max-height:176px;overflow:hidden;position:relative}
+.feed:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(180deg,transparent,rgba(9,13,30,.98));pointer-events:none}
+.fi{display:flex;align-items:center;gap:9px;padding:5px 0}
+.fi.new{animation:fin .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes fin{0%{transform:translateY(-22px) scale(.96);opacity:0;background:rgba(233,196,106,.25)}60%{background:rgba(233,196,106,.14)}100%{transform:none;opacity:1;background:transparent}}
+.fa{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:12px;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.fi.mine .fa{background:linear-gradient(180deg,#b6f3cf,var(--ok))}
+.fn{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fn b{font-weight:700}.fn em{font-style:normal;color:var(--ok);font-weight:700}
+.ft{flex:none;font-size:11px;color:var(--mut)}
+.fe{text-align:center;color:var(--mut);font-size:12.5px;padding:8px 0 2px}
+.q{display:inline-flex;align-items:center;gap:7px;margin-top:9px;border:1px solid var(--line);background:rgba(233,196,106,.09);color:var(--gold2);border-radius:999px;padding:6px 13px 6px 7px;font-weight:700;font-size:12.5px}
+.q i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-weight:800;font-size:12px;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.qm{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;font-size:10px;font-weight:800;color:#1c1606;background:var(--gold);margin-left:4px;vertical-align:1px;cursor:pointer}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 8px}
+.tl a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:13px;color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:11px;padding:10px 6px}
+.tl a.m{grid-column:1/-1;color:#1c1606;border:0;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.ta{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;text-align:left}
+.ta span{flex:1;font-size:11px;word-break:break-all;color:#c9d4ff}.ta em{font-style:normal;display:block;font-size:10px;color:var(--mut)}
+.all{margin-top:8px;padding:9px 11px;border-radius:12px;background:rgba(63,174,108,.1);border:1px solid rgba(63,174,108,.38);font-size:12.3px;color:#d9efe2;line-height:1.4}
+.all b{color:var(--ok)}
+.fq{border-bottom:1px solid var(--line2)}.fq:last-child{border-bottom:0}
+.fq button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 0;font-weight:700;font-size:13px;color:var(--txt)}
+.fq button i{flex:none;font-style:normal;color:var(--gold);font-size:17px;transition:transform .2s}
+.fq.on button i{transform:rotate(45deg)}
+.fq p{display:none;margin:0 0 10px;color:#cfcdc2;font-size:12.6px;line-height:1.45}.fq.on p{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="app"><div class="wrap">
+  <div class="top"><div class="me"><div class="ava" id="ava"></div><div class="nm"><b id="nm"></b><span id="nw"></span></div></div><button class="lang" id="lang"></button><div id="tcbtn"></div></div>
+  <div id="main"><div class="spin" style="margin-top:90px"></div></div>
+</div></div>
+<div id="wz"><div class="wzc" id="wzc"></div></div>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+<script>
+(function () {
+"use strict";
+const T = {
+ru: {
+  tokT: 'CROWN: токен игр Crownville', tokP: 'Им платят в играх и в нём идут выплаты игрокам. Торгуется на биржах DeDust и STON.fi.', lSite: 'О токене', lChart: 'График', lContract: 'Контракт',
+  own: 'Бонус считается только на CROWN, купленные здесь. То, что уже лежало на кошельке, в бонус не входит. Мы фиксируем баланс: сколько было на кошельке плюс купленное. Если он станет меньше этой суммы, бонус не начисляется.',
+  liveT: 'Последние покупки', liveEnd: 'Аирдроп завершится через', liveNote: 'Каждая покупка возвращает таймер на {d}', liveWait: 'Таймер {d} запустится с первой покупки', liveNone: 'Покупок ещё не было. Станьте первым участником.', liveBuy: 'купил', liveFor: 'за', liveYou: 'вы', liveToast: '{n} купил {c} CROWN. Таймер снова {d}',
+  agoNow: 'только что', agoM: '{n} мин назад', agoH: '{n} ч назад', agoD: '{n} д назад',
+  tokQ: 'Что такое CROWN и где он торгуется', tokH: 'Токен CROWN', tokL: 'CROWN это единый токен игр Crownville. Им платят за покупки в Crownville, Crown Miner, Basilisk и Survivors, и в нём игроки получают выплаты. Торгуется свободно на биржах сети TON.', tokSite: 'Сайт токена: всё о CROWN', tokAddr: 'Адрес токена в сети TON', tokCopy: 'Копировать',
+  liveAll: '<b>Бонус получит каждый участник.</b> Это не аукцион: никто никого не перебивает, и последняя покупка ничего не выигрывает. Таймер показывает только одно: когда аирдроп закроется, если новых покупок не будет.',
+  faq: 'Частые вопросы',
+  q1: 'Это аукцион? Мою покупку могут перебить?', a1: 'Нет. Здесь никто ни с кем не соревнуется. Каждый, кто купил CROWN и не продал, получает свой бонус. Покупки других людей ваш бонус не уменьшают и не отменяют.',
+  q2: 'Что будет, если после меня купит кто-то ещё?', a2: 'Для вас ничего плохого. Он тоже станет участником и получит свой бонус, а таймер завершения снова встанет на {d}. Ваш бонус и ваше место в очереди остаются прежними.',
+  q3: 'Зачем тогда таймер?', a3: 'Он показывает, когда аирдроп закончится сам: если {d} подряд никто не купит. Второй способ завершения: участники разберут весь пул в {p} CROWN. Что наступит раньше, тем и закончится.',
+  q4: 'Когда я получу бонус?', a4: 'После завершения аирдропа, по очереди. Первые участники через {b}, каждые {n} участников добавляют ещё день. Чем раньше вы купили, тем раньше получите. Задания и друзья срок сокращают.',
+  q5: 'Что если я продам CROWN раньше?', a5: 'Бонус не начислится. Мы запоминаем баланс: сколько было на кошельке плюс купленное. Если он станет меньше до разблокировки бонуса, бонус возвращается в пул. Купленные вами CROWN при этом остаются вашими.',
+  q6: 'Могу ли я потерять купленное?', a6: 'Купленные CROWN сразу лежат на вашем кошельке, мы их не держим и забрать не можем. Рискуете вы только курсом: цена CROWN может вырасти или упасть, как у любого токена.',
+  q7: 'Можно купить больше одного раза?', a7: 'Да, каждую сумму по одному разу: {a} GRAM, всего до {c} GRAM. Бонус считается по общей сумме, место в очереди сохраняется.',
+  how1: 'Купите', how1s: 'CROWN на бирже', how2: 'Бонус', how2s: 'столько же сверху', how3: 'Держите', how3s: 'не продавайте', how4: 'Заберите', how4s: 'бонус на кошелёк', howBtn: 'Как это работает, подробно',
+  wzStep: 'Шаг {n} из {m}', wzNext: 'Дальше', wzBack: 'Назад', wzGo: 'Понятно, начать',
+  w1t: 'Вы покупаете CROWN', w1p: 'CROWN это токен игр Crownville: им платят в играх и в нём выплачивают награды. Покупка идёт на бирже за ваши GRAM, прямо из вашего кошелька. Купленные CROWN приходят вам сразу и остаются вашими.', wGram: 'ваши GRAM', wCrown: 'CROWN на кошелёк',
+  w2t: 'Мы добавляем столько же', w2p: 'К купленному начисляется бонус из пула в {p} CROWN. Обычно столько же, сколько вы купили, а за покупку покрупнее больше: до ×{b}. Бонус записан за вами в приложении.', wBuy: 'купили', wBonus: 'бонус', wTotal: 'всего',
+  w3t: 'Держите и не продавайте', w3p: 'Пока идёт аирдроп и ваш личный срок после него, CROWN на кошельке не должно становиться меньше. Если вы продали или перевели хоть часть, бонус не начисляется и возвращается в пул.', w3c: 'баланс не уменьшается',
+  w4t: 'Заберите бонус', w4p: 'Бонусы открываются после завершения аирдропа, по очереди:', w4a: 'аирдроп завершается, когда разобран весь пул или {d} подряд никто не покупал', w4b: 'первые участники получают бонус через {b} после завершения, каждые {n} участников добавляют ещё день', w4c: 'Это не аукцион: бонус получает каждый, кто купил и держит. Чем раньше вы купили, тем раньше заберёте бонус.',
+  wOn: 'кошелёк ✓', wOff: 'нет кошелька', player: 'Игрок',
+  h1: 'Удвойте свои CROWN', sub: 'Купите CROWN, не продавайте, и получите столько же сверху. До ×{b} за крупную покупку.',
+  left: 'осталось в пуле бонусов', of: 'из', parts: 'Участников',
+  endT: 'Когда закончится аирдроп', end1: 'Когда участники разберут весь пул бонусов', or: 'или', end2: 'Если {d} подряд не будет ни одной покупки', endAfter: 'После завершения бонусы открываются по очереди: кто раньше купил, тот раньше получает. Первым через {b}, каждые {n} участников добавляют ещё день.',
+  endTimer: 'Без новых покупок завершится через', endStart: 'Отсчёт {d} начнётся с первой покупки. Каждая новая покупка запускает его заново.', endReset: 'Любая новая покупка запускает отсчёт заново.',
+  endedPool: 'Пул разобран, аирдроп завершён. Бонусы открываются по очереди, у каждого свой срок.', endedIdle: 'Аирдроп завершён. Бонусы открываются по очереди, у каждого свой срок.',
+  d: 'дней', h: 'часов', m: 'минут', s: 'секунд',
+  choose: 'Выберите покупку', chooseN: 'Каждую сумму можно купить один раз. Вместе до {c} GRAM.', more: 'Докупить', moreN: 'Бонус пересчитается по общей сумме, ваше место в очереди сохранится.',
+  wait: 'Ждём вашу покупку в блокчейне. Обычно меньше минуты.', waitNo: 'Не оплатили? Ничего не спишется, счёт сам снимется', waitIn: 'через', waitBtn: 'Я не оплатил, убрать',
+  pay: 'Вы платите', boughtFor: 'Покупка на', yours: 'ваши CROWN', buyL: 'купите', bonusL: 'бонус', totalL: 'CROWN всего',
+  when: 'Купленное приходит сразу. Бонус откроется через <b>{t}</b> после завершения аирдропа', fee: 'В кошельке вы подтвердите <b>{s} GRAM</b>: {a} на покупку и {g} запас на комиссию сети и биржи. Из запаса тратится около 0,01 GRAM, остальное сразу возвращается на кошелёк.',
+  buyBtn: 'Купить за {a} GRAM', bought: '✓ Куплено',
+  stVoid: 'Бонус сгорел: баланс кошелька упал ниже {n} CROWN', stReady: 'Бонус открыт, можно забирать', stClaim: 'Выплата запрошена', stPaid: 'Бонус выплачен', stHold: 'Бонус ждёт вас',
+  bigVoid: 'Куплено вами', big: 'Ваши CROWN с бонусом', unlockIn: 'Бонус откроется через', runT: 'Аирдроп ещё идёт', runP: 'Ваш бонус откроется через <b>{t}</b> после его завершения. Чем раньше вы вошли, тем короче срок.', youBought: 'Вы купили за {t} GRAM', bPurchase: 'Бонус за покупку', bExtra: 'Бонус за друзей и задания', yourNo: 'Ваш номер среди участников',
+  claim: 'Забрать {n} CROWN', keep: 'До разблокировки бонуса держите на кошельке не меньше <b>{n} CROWN</b>. Если продадите или переведёте хоть часть, баланс станет меньше и бонус не начислится.',
+  tasks: 'Задания', tasksN: 'Каждое добавляет CROWN к бонусу и приближает разблокировку.', done: '✓ Готово', open: 'Открыть', check: 'Проверить',
+  friends: 'Друзья', friendsN: 'За каждого друга, который тоже купит: +{c} CROWN и −{t} к сроку. До {m} друзей.', fIn: 'зашли по ссылке', fBuy: 'купили', fYou: 'CROWN вам', copy: 'Скопировать ссылку', copied: '✓ Скопировано', share: 'Поделиться', shareT: 'CROWN Holders Airdrop: купи CROWN, не продавай и получи столько же сверху',
+  rules: 'Правила',
+  r1: 'Покупки: {a} GRAM, каждую можно сделать один раз. Они складываются, всего до {c} GRAM на аккаунт и кошелёк.',
+  r2: 'К купленному добавляется бонус из пула в {p} CROWN: {t}.', r2a: 'обычно ваши CROWN ×{x}', r2b: 'от {f} GRAM ×{x}',
+  r3: 'После завершения аирдропа бонусы открываются по очереди. Первым участникам через {b}, каждые {n} участников добавляют день, максимум {m}. Крупная покупка, друзья и задания срок сокращают.',
+  r4: 'Покупка идёт на бирже DeDust или STON.fi. К сумме кошелёк добавляет около {g} GRAM запаса на комиссию сети, неиспользованная часть возвращается.',
+  r5: 'Докупка сохраняет ваше место в очереди и пересчитывает бонус по общей сумме.',
+  r6: 'До разблокировки бонуса баланс CROWN на кошельке не должен уменьшаться. Продали или перевели хоть часть, бонус не начисляется и возвращается в пул.',
+  r7: 'Аирдроп завершается, когда разобран пул или если {d} подряд не было ни одной покупки.',
+  r8: 'Бонус даётся только за CROWN, купленные через это приложение. Токены, которые уже были на кошельке, в бонус не входят.',
+  disc: 'Это игровая акция Crownville. Бонус не является доходом или инвестицией, мы не обещаем роста цены токена. Курс CROWN может как расти, так и падать.',
+  soon: 'Скоро', soonTg: 'Откройте страницу из Telegram.', soonClosed: 'Аирдроп пока закрыт.',
+  tOk: 'Покупка засчитана, бонус начислен', tCancel: 'Покупка отменена, ничего не списано', tTask: 'Задание засчитано', tLink: 'Ссылка скопирована', tClaim: 'Заявка на выплату {n} CROWN отправлена', tErr: 'Не получилось, попробуйте ещё раз', now: 'сразу',
+  e_already: 'Вы уже участвуете', e_wallet_used: 'Этот кошелёк уже участвует с другого аккаунта', e_ended: 'Аирдроп завершён', e_chain: 'Блокчейн не ответил, попробуйте ещё раз', e_swap: 'Не удалось собрать обмен, попробуйте позже', e_not_done: 'Пока не засчитано. Зайдите в игру и выполните действие из задания уже после входа в аирдроп, затем нажмите «Проверить» ещё раз', e_cant_check: 'Проверка этого задания пока недоступна', e_not_ready: 'Бонус ещё не открыт', e_bad_amount: 'Такой суммы нет', e_other_wallet: 'Докупать можно только с того же кошелька', e_cap: 'Эта сумма уже куплена, выберите другую', e_void: 'Баланс кошелька упал, бонус сгорел' },
+en: {
+  tokT: 'CROWN: the token of the Crownville games', tokP: 'It is used for payments in the games and for player payouts. Traded on DeDust and STON.fi.', lSite: 'About the token', lChart: 'Chart', lContract: 'Contract',
+  own: 'The bonus counts only the CROWN bought here. What was already in your wallet does not earn a bonus. We fix your balance: what was in the wallet plus what you bought. If it goes below that amount, the bonus is not paid.',
+  liveT: 'Latest purchases', liveEnd: 'The airdrop ends in', liveNote: 'Every purchase resets the timer to {d}', liveWait: 'The {d} timer starts with the first purchase', liveNone: 'No purchases yet. Be the first participant.', liveBuy: 'bought', liveFor: 'for', liveYou: 'you', liveToast: '{n} bought {c} CROWN. Timer is back to {d}',
+  agoNow: 'just now', agoM: '{n} min ago', agoH: '{n} h ago', agoD: '{n} d ago',
+  tokQ: 'What CROWN is and where it trades', tokH: 'The CROWN token', tokL: 'CROWN is the single token of the Crownville games. It is used for purchases in Crownville, Crown Miner, Basilisk and Survivors, and players are paid out in it. It trades freely on TON exchanges.', tokSite: 'Token website: all about CROWN', tokAddr: 'Token address on TON', tokCopy: 'Copy',
+  liveAll: '<b>Every participant gets a bonus.</b> This is not an auction: nobody outbids anyone, and the last purchase wins nothing. The timer shows one thing only: when the airdrop closes if there are no new purchases.',
+  faq: 'Common questions',
+  q1: 'Is this an auction? Can my purchase be outbid?', a1: 'No. Nobody competes with anyone here. Everyone who bought CROWN and did not sell gets their own bonus. Other people buying does not reduce or cancel your bonus.',
+  q2: 'What happens if someone buys after me?', a2: 'Nothing bad for you. They become a participant too and get their own bonus, and the end timer goes back to {d}. Your bonus and your place in the queue stay the same.',
+  q3: 'Then why is there a timer?', a3: 'It shows when the airdrop ends on its own: if nobody buys for {d} in a row. The other way it ends: participants claim the whole {p} CROWN pool. Whichever comes first.',
+  q4: 'When do I get my bonus?', a4: 'After the airdrop ends, in order. The first participants after {b}, every {n} participants add one more day. The earlier you bought, the sooner you get it. Tasks and friends shorten the wait.',
+  q5: 'What if I sell CROWN earlier?', a5: 'The bonus is not paid. We remember your balance: what was in the wallet plus what you bought. If it goes below that before the bonus unlocks, the bonus returns to the pool. The CROWN you bought stay yours.',
+  q6: 'Can I lose what I bought?', a6: 'The CROWN you buy sit in your own wallet right away, we do not hold them and cannot take them. Your only risk is the rate: the CROWN price can go up or down like any token.',
+  q7: 'Can I buy more than once?', a7: 'Yes, each amount once: {a} GRAM, up to {c} GRAM in total. The bonus is calculated on the total, your place in the queue stays.',
+  how1: 'Buy', how1s: 'CROWN on a DEX', how2: 'Bonus', how2s: 'same amount on top', how3: 'Hold', how3s: 'do not sell', how4: 'Claim', how4s: 'bonus to wallet', howBtn: 'How it works, in detail',
+  wzStep: 'Step {n} of {m}', wzNext: 'Next', wzBack: 'Back', wzGo: 'Got it, start',
+  w1t: 'You buy CROWN', w1p: 'CROWN is the token of the Crownville games: it is used for payments in the games and for rewards. The purchase is made on an exchange with your GRAM, straight from your wallet. The CROWN you buy arrive right away and stay yours.', wGram: 'your GRAM', wCrown: 'CROWN to wallet',
+  w2t: 'We add the same amount', w2p: 'A bonus from the {p} CROWN pool is added to what you buy. Normally as much as you bought, and more for a bigger purchase: up to ×{b}. The bonus is recorded for you in the app.', wBuy: 'bought', wBonus: 'bonus', wTotal: 'total',
+  w3t: 'Hold and do not sell', w3p: 'While the airdrop runs and during your personal timer after it, the CROWN in your wallet must not go down. If you sell or transfer any part, the bonus is not paid and returns to the pool.', w3c: 'balance does not go down',
+  w4t: 'Claim your bonus', w4p: 'Bonuses unlock after the airdrop ends, in order:', w4a: 'the airdrop ends when the whole pool is claimed or nobody bought for {d} in a row', w4b: 'the first participants get their bonus {b} after it ends, every {n} participants add one more day', w4c: 'This is not an auction: everyone who bought and holds gets a bonus. The earlier you bought, the sooner you claim yours.',
+  wOn: 'wallet ✓', wOff: 'no wallet', player: 'Player',
+  h1: 'Double your CROWN', sub: 'Buy CROWN, hold it, and get the same amount on top. Up to ×{b} for a bigger purchase.',
+  left: 'left in the bonus pool', of: 'of', parts: 'Participants',
+  endT: 'When the airdrop ends', end1: 'When participants claim the whole bonus pool', or: 'or', end2: 'If there are no purchases for {d} in a row', endAfter: 'After it ends, bonuses unlock in order: the earlier you bought, the sooner you get yours. The first participants after {b}, every {n} participants add one more day.',
+  endTimer: 'Ends without new purchases in', endStart: 'The {d} countdown starts with the first purchase. Every new purchase restarts it.', endReset: 'Any new purchase restarts the countdown.',
+  endedPool: 'The pool is claimed, the airdrop is over. Bonuses unlock in order, each with a personal timer.', endedIdle: 'The airdrop is over. Bonuses unlock in order, each with a personal timer.',
+  d: 'days', h: 'hours', m: 'min', s: 'sec',
+  choose: 'Choose your purchase', chooseN: 'Each amount can be bought once. Up to {c} GRAM in total.', more: 'Buy more', moreN: 'The bonus is recalculated on the total amount, your place in the queue stays.',
+  wait: 'Waiting for your purchase on the blockchain. Usually under a minute.', waitNo: 'Did not pay? Nothing is charged, the invoice clears itself', waitIn: 'in', waitBtn: 'I did not pay, dismiss',
+  pay: 'You pay', boughtFor: 'Purchase for', yours: 'your CROWN', buyL: 'you buy', bonusL: 'bonus', totalL: 'CROWN total',
+  when: 'What you buy arrives right away. The bonus unlocks <b>{t}</b> after the airdrop ends', fee: 'In the wallet you will confirm <b>{s} GRAM</b>: {a} for the purchase and {g} reserved for network and exchange fees. Only about 0.01 GRAM of the reserve is spent, the rest comes straight back to your wallet.',
+  buyBtn: 'Buy for {a} GRAM', bought: '✓ Bought',
+  stVoid: 'Bonus burned: wallet balance fell below {n} CROWN', stReady: 'Bonus unlocked, you can claim it', stClaim: 'Payout requested', stPaid: 'Bonus paid', stHold: 'Your bonus is waiting',
+  bigVoid: 'You bought', big: 'Your CROWN with bonus', unlockIn: 'Bonus unlocks in', runT: 'The airdrop is still running', runP: 'Your bonus unlocks <b>{t}</b> after it ends. The earlier you joined, the shorter the wait.', youBought: 'You bought for {t} GRAM', bPurchase: 'Purchase bonus', bExtra: 'Bonus for friends and tasks', yourNo: 'Your number among participants',
+  claim: 'Claim {n} CROWN', keep: 'Until the bonus unlocks, keep at least <b>{n} CROWN</b> in your wallet. If you sell or transfer any part, the balance goes down and the bonus is not paid.',
+  tasks: 'Tasks', tasksN: 'Each one adds CROWN to your bonus and brings the unlock closer.', done: '✓ Done', open: 'Open', check: 'Check',
+  friends: 'Friends', friendsN: 'For every friend who also buys: +{c} CROWN and −{t} off your timer. Up to {m} friends.', fIn: 'opened the link', fBuy: 'bought', fYou: 'CROWN for you', copy: 'Copy link', copied: '✓ Copied', share: 'Share', shareT: 'CROWN Holders Airdrop: buy CROWN, hold it and get the same amount on top',
+  rules: 'Rules',
+  r1: 'Purchases: {a} GRAM, each can be made once. They add up, {c} GRAM in total per account and wallet.',
+  r2: 'A bonus from the {p} CROWN pool is added to what you buy: {t}.', r2a: 'normally your CROWN ×{x}', r2b: 'from {f} GRAM ×{x}',
+  r3: 'After the airdrop ends, bonuses unlock in order. The first participants after {b}, every {n} participants add a day, {m} at most. A bigger purchase, friends and tasks shorten it.',
+  r4: 'The purchase is made on DeDust or STON.fi. The wallet adds about {g} GRAM reserved for the network fee, the unused part is returned.',
+  r5: 'Buying more keeps your place in the queue and recalculates the bonus on the total amount.',
+  r6: 'Until the bonus unlocks, the CROWN balance in your wallet must not go down. If you sell or transfer any part, the bonus is not paid and returns to the pool.',
+  r7: 'The airdrop ends when the pool is claimed or if there are no purchases for {d} in a row.',
+  r8: 'The bonus is given only for CROWN bought through this app. Tokens that were already in the wallet do not earn a bonus.',
+  disc: 'This is a Crownville game promotion. The bonus is not income or an investment, and we do not promise that the token price will grow. The CROWN rate can go up as well as down.',
+  soon: 'Soon', soonTg: 'Open this page from Telegram.', soonClosed: 'The airdrop is closed for now.',
+  tOk: 'Purchase counted, bonus added', tCancel: 'Purchase cancelled, nothing was charged', tTask: 'Task counted', tLink: 'Link copied', tClaim: 'Payout request for {n} CROWN sent', tErr: 'Something went wrong, please try again', now: 'right away',
+  e_already: 'You are already taking part', e_wallet_used: 'This wallet already takes part from another account', e_ended: 'The airdrop is over', e_chain: 'The blockchain did not respond, try again', e_swap: 'Could not build the swap, try later', e_not_done: 'Not counted yet. Open the game and do the action from the task after joining the airdrop, then tap Check again', e_cant_check: 'This task cannot be checked yet', e_not_ready: 'The bonus is not unlocked yet', e_bad_amount: 'No such amount', e_other_wallet: 'You can only buy more from the same wallet', e_cap: 'This amount is already bought, choose another', e_void: 'Wallet balance went down, the bonus burned' } };
+const tgw = window.Telegram && window.Telegram.WebApp;
+// автовыплата бонусов (23.10.2026)
+Object.assign(T.ru, { stSending: 'Бонус отправляется на ваш кошелёк', stApproval: 'Выплата на проверке, придёт после подтверждения', stCheck: 'Выплата проверяется, CROWN не потеряются', pSending: 'Обычно перевод доходит за несколько минут. Мы пришлём сообщение в бот, когда CROWN придут.', paidSum: 'Выплачено', paidTx: 'Посмотреть перевод в блокчейне', paidTo: 'на кошелёк', tClaimAuto: 'Бонус {n} CROWN отправляется на ваш кошелёк', e_busy: 'Заявка уже обрабатывается', unlockSoon: 'Срок вышел, проверяем баланс, кнопка «Забрать» появится через минуту' });
+Object.assign(T.en, { stSending: 'Your bonus is being sent to your wallet', stApproval: 'Payout is under review, it will arrive after approval', stCheck: 'Payout is being checked, your CROWN are safe', pSending: 'The transfer usually arrives within a few minutes. We will message you in the bot when the CROWN arrive.', paidSum: 'Paid', paidTx: 'View the transfer on the blockchain', paidTo: 'to wallet', tClaimAuto: 'Your bonus of {n} CROWN is being sent to your wallet', e_busy: 'Your request is already being processed', unlockSoon: 'Time is up, checking your balance, the Claim button will appear in a minute' });
+try { tgw.ready(); tgw.expand(); tgw.setHeaderColor && tgw.setHeaderColor('#0b1230'); tgw.setBackgroundColor && tgw.setBackgroundColor('#080d1f'); } catch (e) {}
+const initData = (tgw && tgw.initData) || '';
+const startParam = (tgw && tgw.initDataUnsafe && tgw.initDataUnsafe.start_param) || '';
+const ulang = (tgw && tgw.initDataUnsafe && tgw.initDataUnsafe.user && tgw.initDataUnsafe.user.language_code) || navigator.language || 'en';
+let lang = /^(ru|uk|be|kk)/i.test(ulang) ? 'ru' : 'en'; try { lang = localStorage.getItem('hold_lang') || lang; } catch (e) {}
+const t = (k, v) => String((T[lang] || T.en)[k] || T.en[k] || k).replace(/\{(\w+)\}/g, (_, x) => (v && v[x] != null ? v[x] : ''));
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const loc = () => (lang === 'ru' ? 'ru-RU' : 'en-US');
+const num = (n) => Number(n).toLocaleString(loc(), { maximumFractionDigits: 2 });
+const int = (n) => Number(Math.floor(n)).toLocaleString(loc());
+function span(d) {   // срок словами: «3 дня», «1 день 19 часов», «12 часов»
+  const h = Math.round(d * 24), dd = Math.floor(h / 24), hh = h % 24;
+  const ru = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c);
+  const en = (n, a) => n + ' ' + a + (n === 1 ? '' : 's');
+  const parts = lang === 'ru' ? [dd ? ru(dd, 'день', 'дня', 'дней') : '', hh ? ru(hh, 'час', 'часа', 'часов') : ''] : [dd ? en(dd, 'day') : '', hh ? en(hh, 'hour') : ''];
+  return parts.filter(Boolean).join(' ') || t('now');
+}
+const hap = (k) => { try { k === 'ok' ? tgw.HapticFeedback.notificationOccurred('success') : tgw.HapticFeedback.impactOccurred(k || 'light'); } catch (e) {} };
+let S = null, toastT = 0, waiting = false;
+function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 3600); }
+async function api(p, body) { const r = await fetch('api/' + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ initData, startParam }, body || {})) }); return r.json(); }
+// ошибки страницы уходят в журнал службы и показываются на экране, чтобы зависшая загрузка не оставалась немой
+function report(m) { try { fetch('api/log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData, msg: String(m).slice(0, 700) }) }); } catch (e) {} }
+window.addEventListener('error', (e) => report('onerror: ' + (e.message || '') + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno));
+window.addEventListener('unhandledrejection', (e) => report('rejection: ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)));
+const err = (r) => { const k = 'e_' + (r && r.error); toast(T.en[k] ? t(k) : t('tErr')); hap('heavy'); };
+
+// ── аккаунт, язык и кошелёк в шапке ──
+const U = tgw && tgw.initDataUnsafe && tgw.initDataUnsafe.user;
+(function who() {
+  const a = $('#ava'); if (!U) { $('.me').style.visibility = 'hidden'; return; }
+  const name = [U.first_name, U.last_name].filter(Boolean).join(' ') || (U.username ? '@' + U.username : '');
+  $('#nm').textContent = name || t('player'); a.textContent = (name || 'P').trim().slice(0, 1).toUpperCase();
+  if (U.photo_url) { const i = new Image(); i.onload = () => { a.textContent = ''; a.appendChild(i); }; i.src = U.photo_url; }
+})();
+function paintHead() { const e = $('#nw'), w = tc && tc.account; e.textContent = w ? t('wOn') : t('wOff'); e.style.color = w ? 'var(--ok)' : ''; $('#lang').textContent = lang === 'ru' ? 'EN' : 'RU'; document.documentElement.lang = lang; }
+const MAN = new URL('tonconnect-manifest.json', location.href).href;
+// своя память подключения кошелька: иначе кошелёк показывает название соседнего приложения с того же адреса
+const store = { setItem: async (k, v) => localStorage.setItem('hold_' + k, v), getItem: async (k) => localStorage.getItem('hold_' + k), removeItem: async (k) => localStorage.removeItem('hold_' + k) };
+let conn = null; try { if (TON_CONNECT_UI.TonConnect) conn = new TON_CONNECT_UI.TonConnect({ manifestUrl: MAN, storage: store }); } catch (e) { conn = null; }
+let tc = null;
+try { tc = new TON_CONNECT_UI.TonConnectUI(conn ? { connector: conn, buttonRootId: 'tcbtn' } : { manifestUrl: MAN, buttonRootId: 'tcbtn' }); tc.uiOptions = { language: lang === 'ru' ? 'ru' : 'en', twaReturnUrl: 'https://t.me/NewCrownAirdropBot' }; tc.onStatusChange(paintHead); } catch (e) {}
+paintHead();
+function waitWallet() {
+  return new Promise((res) => {
+    if (tc.account) return res(tc.account);
+    let off = null, offM = null, done = false;
+    const fin = (v) => { if (done) return; done = true; try { off && off(); offM && offM(); } catch (e) {} res(v); };
+    off = tc.onStatusChange((w) => { if (w && w.account) fin(w.account); });
+    offM = tc.onModalStateChange((s) => { if (s.status === 'closed') setTimeout(() => fin(tc.account || null), 400); });
+    tc.openModal();
+  });
+}
+
+const COL = ['#a9bfd2', '#be9cf5', '#f2c75c'];
+const TOKEN = 'EQAU00W6spteZHUV6UijgGkUXLT1ZP6E5NcDCYiUsGjtLzBs';
+const tokenBox = () => `<div class="box"><div class="tok"><img src="coin.png" alt=""><div><b>${t('tokT')}</b><span>${t('tokP')}</span></div></div>
+  <div class="lnk"><a data-ext="https://crown.crownville.online">${t('lSite')}</a><a data-ext="https://dedust.io/swap/TON/${TOKEN}">DeDust</a><a data-ext="https://app.ston.fi/swap?chartVisible=false&ft=TON&tt=${TOKEN}">STON.fi</a><a data-ext="https://dexscreener.com/ton/eqbye9rkdng3gdrd23gu0czxzpvrrqcslykg1w7smyslqcgm">${t('lChart')}</a><a data-ext="https://tonviewer.com/${TOKEN}">${t('lContract')}</a></div>
+  <div class="own">${t('own')}</div></div>`;
+const tiles = (p) => `<div class="cd">${['d', 'h', 'm', 's'].map((k) => `<div><b id="${p}-${k}">--</b><span>${t(k)}</span></div>`).join('')}</div>`;
+function offers() {
+  const R = S.rules, p = S.part, live = !p || p.status === 'hold' || p.status === 'ready';
+  if (!live) return '';
+  const cards = R.amounts.map((a, i) => {
+    const got = (S.bought || []).includes(a), o = S.options.find((x) => x.ton === a);
+    if (got) return `<div class="of" style="--c:${COL[i]};opacity:.7"><div class="ofi"><div class="oh"><div class="pay">${t('boughtFor')}<b>${num(a)}<small>GRAM</small></b></div></div><div class="donetag" style="margin-top:10px">${t('bought')}</div></div></div>`;
+    if (!o || !S.open) return '';
+    // что добавит эта покупка: купленные токены плюс прирост бонуса по новой общей сумме
+    const haveC = p ? p.crown : 0, haveB = p ? p.bonus : 0, gain = Math.max(0, Math.floor((haveC + o.est) * o.mult) - Math.floor(haveB));
+    return `<div class="of ${i === R.amounts.length - 1 ? 'top' : ''}" style="--c:${COL[i]}"><div class="ofi">
+      <div class="oh"><div class="pay">${t('pay')}<b>${num(a)}<small>GRAM</small></b></div><div class="x2">×${num(1 + o.mult)}<small>${t('yours')}</small></div></div>
+      <div class="sum"><div><b>${o.est ? int(o.est) : '…'}</b><span>${t('buyL')}</span></div><i>+</i><div class="bn"><b>${o.est ? int(gain) : '…'}</b><span>${t('bonusL')}</span></div><i>=</i><div class="tt"><b>${o.est ? int(o.est + gain) : '…'}</b><span>${t('totalL')}<b class="qm" data-tok style="display:inline-grid;font:800 10px var(--sans);color:#1c1606">?</b></span></div></div>
+      <div class="when">${t('when', { t: span(o.days) })}</div>
+      <div class="fee">${t('fee', { s: num(a + R.gasTon), a: num(a), g: num(R.gasTon) })}</div>
+      <button class="buy" data-buy="${a}" ${waiting ? 'disabled' : ''}>${t('buyBtn', { a: num(a) })}</button></div></div>`;
+  }).join('');
+  if (!cards.trim()) return '';
+  return `<div class="sec">${p ? t('more') : t('choose')}</div><div class="secn">${p ? t('moreN') : t('chooseN', { c: num(R.capTon) })}</div>
+    ${waiting || S.pending ? `<div class="wait"><div class="spin"></div>${t('wait')}<br><span style="color:var(--mut);font-size:12px">${t('waitNo')}${S.pending ? ' ' + t('waitIn') + ' <b id="pleft">--</b>' : ''}.</span><br><button class="b" id="cancel" style="margin-top:8px">${t('waitBtn')}</button></div>` : ''}${cards}`;
+}
+function mine() {
+  const p = S.part; if (!p) return '';
+  const st = p.status, extra = S.extra.refCrown + S.extra.taskCrown, bonus = p.bonus + extra, total = p.crown + bonus;
+  const po = p.payout, ps = po && po.status;
+  const claimHead = !po ? t('stClaim') : ps === 'approval' || ps === 'held' ? t('stApproval') : ps === 'check' ? t('stCheck') : t('stSending');
+  const head = st === 'void' ? `<div class="st void">${t('stVoid', { n: int(p.baseline) })}</div>` : st === 'ready' ? `<div class="st ready">${t('stReady')}</div>` : st === 'claim' ? `<div class="st ready">${claimHead}</div>` : st === 'paid' ? `<div class="st ready">${t('stPaid')}</div>` : `<div class="st hold">${t('stHold')}</div>`;
+  const wshort = (w) => esc(String(w || '').slice(0, 6) + '…' + String(w || '').slice(-6));
+  const payBox = st === 'paid' && po ? `<div class="keep" style="margin:10px 0;background:rgba(63,174,108,.10);border-color:rgba(63,174,108,.45);color:#d8f0e0">${t('paidSum')}: <b style="color:var(--ok)">${num(po.amount)} CROWN</b> ${t('paidTo')} ${wshort(p.wallet)}${po.tx ? `<br><a href="https://tonviewer.com/transaction/${esc(po.tx)}" data-link="https://tonviewer.com/transaction/${esc(po.tx)}" style="color:var(--gold2)">${t('paidTx')}</a>` : ''}</div>`
+    : st === 'claim' && po && (ps === 'queued' || ps === 'sending') ? `<div class="keep" style="margin:10px 0">${t('pSending')}</div>` : '';
+  const soon = st === 'hold' && S.event.ended && p.unlock_at && Date.now() >= p.unlock_at ? `<div class="cdl" style="text-transform:none;letter-spacing:0">${t('unlockSoon')}</div>` : '';
+  return `<div class="box mine">${head}${payBox}${soon}
+    <div class="big"><span>${st === 'void' ? t('bigVoid') : t('big')}</span><b>${int(st === 'void' ? p.crown : total)}<small>CROWN</small></b></div>
+    ${st === 'hold' ? (S.event.ended ? `<div class="cdl">${t('unlockIn')}</div>${tiles('cd')}<div style="height:8px"></div>` : `<div class="keep" style="margin:10px 0;background:rgba(233,196,106,.08);border-color:var(--line);color:#e9e2c8"><b style="color:var(--gold2)">${t('runT')}.</b> ${t('runP', { t: span(p.days) })}</div>`) : ''}
+    <div class="row"><span>${t('youBought', { t: num(p.ton) })}</span><b>${int(p.crown)} CROWN</b></div>
+    ${st !== 'void' ? `<div class="row"><span>${t('bPurchase')}</span><b style="color:var(--ok)">+${int(p.bonus)} CROWN</b></div>` : ''}
+    ${st !== 'void' && extra ? `<div class="row"><span>${t('bExtra')}</span><b style="color:var(--ok)">+${int(extra)} CROWN</b></div>` : ''}
+    <div class="row"><span>${t('yourNo')}</span><b>№ ${p.pos}</b></div>
+    ${st === 'ready' ? `<button class="buy" id="claim" style="margin-top:10px">${t('claim', { n: int(bonus) })}</button>` : ''}
+    ${st === 'hold' ? `<div class="keep">${t('keep', { n: int(p.baseline) })}</div>` : ''}</div>`;
+}
+const ago = (at) => { const m = Math.floor((Date.now() - at) / 60000); return m < 1 ? t('agoNow') : m < 60 ? t('agoM', { n: m }) : m < 1440 ? t('agoH', { n: Math.floor(m / 60) }) : t('agoD', { n: Math.floor(m / 1440) }); };
+let newId = 0;
+function liveBox() {
+  const R = S.rules, E = S.event, F = S.feed || [];
+  const rows = F.slice(0, 6).map((x) => `<div class="fi ${x.id === newId ? 'new' : ''} ${x.me ? 'mine' : ''}"><div class="fa">${esc([...x.name.replace('@', '')][0] || '?').toUpperCase()}</div><div class="fn"><b>${esc(x.name)}</b>${x.me ? ' (' + t('liveYou') + ')' : ''} ${t('liveBuy')} <em>${int(x.crown)} CROWN</em> ${t('liveFor')} ${num(x.ton)} GRAM</div><div class="ft" data-at="${x.at}">${ago(x.at)}</div></div>`).join('');
+  const timer = E.ended ? `<div class="lt" style="color:var(--ok)">${t(E.reason === 'pool' ? 'endedPool' : 'endedIdle')}</div>`
+    : E.idle_at ? `<div class="lt">${t('liveEnd')}</div>${tiles('ie')}<div class="tb"><i id="iebar" style="width:100%"></i></div><div class="lnote">${t('liveNote', { d: span(R.idleDays) })}</div><div class="all">${t('liveAll')}</div>`
+    : `<div class="lt">${t('liveWait', { d: span(R.idleDays) })}</div><div class="all">${t('liveAll')}</div>`;
+  return `<div class="live" id="live"><div class="livei"><div class="lh"><span class="lv"><i></i>LIVE</span><span>${t('parts')}: <b style="color:var(--txt)">${int(S.pool.holders)}</b></span></div>${timer}
+    <div class="feed">${rows || `<div class="fe">${t('liveNone')}</div>`}</div></div></div>`;
+}
+const openQ = {};
+function faqBox() {
+  const R = S.rules, v = { d: span(R.idleDays), p: int(S.pool.total), b: span(R.baseDays), n: R.stepPer, a: R.amounts.map(num).join(', '), c: num(R.capTon) };
+  return `<div class="sec">${t('faq')}</div><div class="box" style="margin-top:0">${[1, 2, 3, 4, 5, 6, 7].map((i) => `<div class="fq ${openQ[i] ? 'on' : ''}"><button data-q="${i}"><span>${t('q' + i)}</span><i>+</i></button><p>${t('a' + i, v)}</p></div>`).join('')}</div>`;
+}
+function ending() {
+  const R = S.rules, E = S.event;
+  if (E.ended) return `<div class="box endb"><h3>${t('endT')}</h3><p style="margin:0;color:var(--ok);font-weight:700">${t(E.reason === 'pool' ? 'endedPool' : 'endedIdle')}</p></div>`;
+  return `<div class="box endb"><h3>${t('endT')}</h3><ul><li>${t('end1')}</li><div class="or">${t('or')}</div><li>${t('end2', { d: span(R.idleDays) })}</li></ul>
+    <div class="note" style="color:#cfcdc2;border-top:1px solid var(--line2);padding-top:9px;margin-top:10px">${t('endAfter', { b: span(R.baseDays), n: R.stepPer })}</div></div>`;
+}
+// каждый блок рисуется отдельно: сбой в одном не оставляет пустую страницу и уходит в журнал с именем блока
+const safe = (name, fn) => { try { return fn(); } catch (e) { report('render ' + name + ': ' + (e && (e.stack || e.message) || e)); return ''; } };
+function render() {
+  if (!S) return;
+  safe('head', paintHead);
+  const R = S.rules, P = S.pool, pct = Math.min(100, P.used / P.total * 100);
+  const best = Math.max.apply(null, R.tiers.map((x) => x.mult)) + 1;
+  $('#main').innerHTML = `<div class="hero"><div class="coin"><img src="coin.png" alt="CROWN"></div><div class="kick">CROWN Holders Airdrop</div><h1>${t('h1')}</h1><p class="sub">${t('sub', { b: num(best) })}</p><button class="q" data-tok><i>?</i>${t('tokQ')}</button></div>
+    <div class="how">${[1, 2, 3, 4].map((i) => `<div><i>${i}</i><b>${t('how' + i)}</b><span>${t('how' + i + 's')}</span></div>`).join('')}</div><button class="howbtn" id="howbtn">${t('howBtn')}</button>
+    ${safe('live', liveBox)}
+    <div class="box"><div class="pl"><b>${int(P.left)}<small>CROWN</small></b><span>${t('left')}<br>${t('of')} ${int(P.total)}</span></div><div class="bar"><i style="width:${Math.max(100 - pct, 2)}%"></i></div><div class="pn">${t('parts')}: <b>${int(P.holders)}</b></div></div>
+    ${safe('mine', mine)}${safe('offers', offers)}${safe('faq', faqBox)}${safe('ending', ending)}${safe('token', tokenBox)}
+    <div class="sec">${t('tasks')}</div><div class="secn">${t('tasksN')}</div>
+    <div class="box" style="margin-top:0">${S.tasks.map((k) => `<div class="task"><div class="t"><b>${esc(k.name[lang] || k.name.en)}</b><div class="chips"><i>+${int(R.taskBonus)} CROWN</i><i>−${span(R.taskDays)}</i></div></div>${k.done ? `<span class="b ok">${t('done')}</span>` : `<button class="b" data-open="${esc(k.url)}">${t('open')}</button><button class="b go" data-task="${k.key}">${t('check')}</button>`}</div>`).join('')}</div>
+    <div class="sec">${t('friends')}</div><div class="secn">${t('friendsN', { c: int(R.refBonus), t: span(R.refDays), m: R.refMax })}</div>
+    <div class="box" style="margin-top:0"><div class="fr"><div><b>${int(S.extra.invited || 0)}</b><span>${t('fIn')}</span></div><div><b>${int(S.extra.refs)}</b><span>${t('fBuy')}</span></div><div><b style="color:var(--ok)">+${int(S.extra.refCrown)}</b><span>${t('fYou')}</span></div></div>
+      <div class="link" id="rl">${esc(S.me.link.replace('https://', ''))}</div><div class="two"><button class="b go" id="rcopy">${t('copy')}</button><button class="b" id="rshare">${t('share')}</button></div></div>
+    <div class="box"><h3>${t('rules')}</h3><ol>
+      <li>${t('r1', { a: R.amounts.map(num).join(', '), c: num(R.capTon) })}</li>
+      <li>${t('r2', { p: int(P.total), t: R.tiers.map((x, i) => (i ? t('r2b', { f: num(x.from), x: num(1 + x.mult) }) : t('r2a', { x: num(1 + x.mult) }))).join(', ') })}</li>
+      <li>${t('r3', { b: span(R.baseDays), n: R.stepPer, m: span(R.maxDays) })}</li><li>${t('r4', { g: num(R.gasTon) })}</li><li>${t('r5')}</li><li>${t('r6')}</li><li>${t('r7', { d: span(R.idleDays) })}</li><li>${t('r8')}</li></ol></div>
+    <div class="disc">${t('disc')}</div>`;
+  safe('tick', () => tick(true));
+}
+const last = {};
+function setTiles(prefix, until, force) {
+  const d = Math.max(0, Math.floor((until - Date.now()) / 1000));
+  const v = { d: Math.floor(d / 86400), h: Math.floor(d % 86400 / 3600), m: Math.floor(d % 3600 / 60), s: d % 60 };
+  for (const k in v) { const e = document.getElementById(prefix + '-' + k); if (!e) continue; const x = String(v[k]).padStart(2, '0'), key = prefix + k; if (e.textContent !== x) { e.textContent = x; if (force !== true && last[key] !== x) { e.classList.remove('fl'); void e.offsetWidth; e.classList.add('fl'); } } last[key] = x; }
+}
+function tick(force) {
+  if (!S) return;
+  const pe = document.getElementById('pleft');
+  if (pe && S.pending) { const d = Math.max(0, Math.floor((S.pending.expires_at - Date.now()) / 1000)); pe.textContent = Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0'); }
+  if (S.event.idle_at && !S.event.ended) { setTiles('ie', S.event.idle_at, force); const bar = document.getElementById('iebar'); if (bar) bar.style.width = Math.max(0, Math.min(100, (S.event.idle_at - Date.now()) / (S.rules.idleDays * 864000))) + '%'; }
+  document.querySelectorAll('.ft[data-at]').forEach((e) => { e.textContent = ago(+e.dataset.at); });
+  if (S.part && S.part.status === 'hold' && S.part.unlock_at) setTiles('cd', S.part.unlock_at, force);
+  // срок вышел или выплата в пути: обновляем состояние раз в 20 секунд, чтобы кнопка и статус сменились сами
+  if (S.part && ((S.part.status === 'hold' && S.event.ended && S.part.unlock_at && Date.now() >= S.part.unlock_at) || S.part.status === 'claim') && Date.now() - (tick.at || 0) > 20000) { tick.at = Date.now(); load(); }
+}
+setInterval(tick, 1000);
+async function load() {
+  try {
+    const s = await api('state');
+    if (s && s.ok) {
+      if (S && (waiting || S.pending) && !s.pending && s.part && (!S.part || s.part.ton > S.part.ton)) { waiting = false; hap('ok'); confetti(); toast(t('tOk')); }
+      if (!s.pending && S && S.pending) waiting = false;
+      const first = !S, was = S && S.feed && S.feed[0] ? S.feed[0].id : 0, top = s.feed && s.feed[0];
+      const fresh = !first && top && top.id !== was; newId = fresh ? top.id : 0;
+      const keep = $('#app').scrollTop; S = s; render(); $('#app').scrollTop = keep;
+      if (fresh) { const lv = $('#live'); if (lv) { lv.classList.add('rst'); setTimeout(() => lv.classList.remove('rst'), 1300); } document.querySelectorAll('.live .cd b').forEach((e) => { e.classList.add('rs'); setTimeout(() => e.classList.remove('rs'), 950); }); coins(); hap('light'); if (!top.me) toast(t('liveToast', { n: top.name, c: int(top.crown), d: span(s.rules.idleDays) })); }
+      if (first) { let seen = ''; try { seen = localStorage.getItem('hold_seen'); } catch (e) {} if (!seen && !s.part) wizard(0); }
+    } else { paintHead(); $('#main').innerHTML = `<div class="box" style="margin-top:70px;text-align:center"><h3>${t('soon')}</h3><p style="margin:0">${t(s && s.error === 'auth' ? 'soonTg' : 'soonClosed')}</p></div>`; }
+  } catch (e) { report('load: ' + (e && (e.stack || e.message) || e)); if (!S || !document.querySelector('.hero')) $('#main').innerHTML = '<div class="box" style="margin-top:70px;text-align:center"><p style="margin:0;font-size:12px;word-break:break-word">' + esc(String(e && e.message || e)) + '</p></div>'; }
+}
+// ── мастер «Как это работает»: четыре экрана, сам открывается при первом входе ──
+let wzi = 0;
+function wizard(i) {
+  if (!S) return; wzi = i; const R = S.rules, P = S.pool, est = (S.options[0] || {}).est || 175, a = R.amounts[0];
+  const best = Math.max.apply(null, R.tiers.map((x) => x.mult)) + 1, N = 4;
+  const V = [
+    `<div class="chip"><b>${num(a)}</b><span>${t('wGram')}</span></div><em>→</em><img src="coin.png" alt=""><em>→</em><div class="chip t"><b>${int(est)}</b><span>${t('wCrown')}</span></div>`,
+    `<div class="chip"><b>${int(est)}</b><span>${t('wBuy')}</span></div><em>+</em><div class="chip g"><b>${int(est)}</b><span>${t('wBonus')}</span></div><em>=</em><div class="chip t"><b>${int(est * 2)}</b><span>${t('wTotal')}</span></div>`,
+    `<div class="ic">🔒</div><div class="chip t"><b>${int(est)}+</b><span>${t('w3c')}</span></div>`,
+    `<div class="ic">🎁</div><div class="chip g"><b>+${int(est)}</b><span>CROWN</span></div>`,
+  ];
+  const B = [
+    `<p>${t('w1p')}</p>`,
+    `<p>${t('w2p', { p: int(P.total), b: num(best) })}</p>`,
+    `<p>${t('w3p')}</p>`,
+    `<p>${t('w4p')}</p><ul class="wzl"><li>${t('w4a', { d: span(R.idleDays) })}</li><li>${t('w4b', { b: span(R.baseDays), n: R.stepPer })}</li></ul><p style="margin-top:8px;color:var(--mut);font-size:12.5px">${t('w4c')}</p>`,
+  ];
+  $('#wzc').innerHTML = `<div class="wzn">${t('wzStep', { n: i + 1, m: N })}</div><h2>${t('w' + (i + 1) + 't')}</h2><div class="wzv">${V[i]}</div>${B[i]}
+    <div class="wzd">${V.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="wzb">${i ? `<button class="b" id="wzback">${t('wzBack')}</button>` : '<span></span>'}<button class="buy" id="wznext">${t(i === N - 1 ? 'wzGo' : 'wzNext')}</button></div>`;
+  $('#wz').classList.add('on');
+}
+function tokenSheet() {
+  const L = (u, txt, m) => `<a class="${m ? 'm' : ''}" data-ext="${u}">${txt}</a>`;
+  $('#wzc').innerHTML = `<div class="wzv" style="height:96px"><img src="coin.png" alt=""></div><h2>${t('tokH')}</h2><p>${t('tokL')}</p>
+    <div class="tl">${L('https://crown.crownville.online', t('tokSite'), 1)}${L('https://dedust.io/swap/TON/' + TOKEN, 'DeDust')}${L('https://app.ston.fi/swap?chartVisible=false&ft=TON&tt=' + TOKEN, 'STON.fi')}${L('https://dexscreener.com/ton/eqbye9rkdng3gdrd23gu0czxzpvrrqcslykg1w7smyslqcgm', 'DEX Screener')}${L('https://www.geckoterminal.com/ton/pools/EQByE9rKDNG3GDrd23Gu0CzxZPVRrQCslYkG1w7smYSLqcGM', 'GeckoTerminal')}</div>
+    <div class="ta"><span><em>${t('tokAddr')}</em>${TOKEN}</span><button class="b" id="tokcopy">${t('tokCopy')}</button></div>
+    <button class="b" id="wzx" style="width:100%;margin-top:10px;padding:11px">${t('wzGo').split(',')[0]}</button>`;
+  $('#wz').classList.add('on');
+}
+function wzClose() { $('#wz').classList.remove('on'); try { localStorage.setItem('hold_seen', '1'); } catch (e) {} }
+let busy = false;
+async function buy(ton) {
+  if (busy) return; busy = true; hap('medium');
+  try {
+    const acc = tc ? await waitWallet() : null; if (!acc) return;
+    const r = await api('buy', { wallet: acc.address, ton }); if (!r.ok) return err(r);
+    waiting = true; render();
+    try { await tc.sendTransaction(r.tx); } catch (e) { waiting = false; try { await api('cancel'); } catch (x) {} toast(t('tCancel')); }
+    load();
+  } catch (e) { toast(t('tErr')); } finally { busy = false; }
+}
+document.addEventListener('click', async (e) => {
+  const fq = e.target.closest('[data-q]'); if (fq) { openQ[fq.dataset.q] = !openQ[fq.dataset.q]; fq.parentElement.classList.toggle('on'); hap('light'); return; }
+  if (e.target.closest('[data-tok]')) { hap('light'); return tokenSheet(); }
+  if (e.target.closest('#wzx')) return $('#wz').classList.remove('on');
+  if (e.target.closest('#tokcopy')) { try { await navigator.clipboard.writeText(TOKEN); } catch (x) {} const c = $('#tokcopy'); c.textContent = '✓'; c.classList.add('ok'); hap('ok'); toast(t('copied')); return; }
+  if (e.target.closest('#howbtn') || e.target.closest('.how')) { hap('light'); return wizard(0); }
+  if (e.target.closest('#wznext')) { hap('light'); return wzi >= 3 ? wzClose() : wizard(wzi + 1); }
+  if (e.target.closest('#wzback')) { hap('light'); return wizard(wzi - 1); }
+  if (e.target.id === 'wz') return wzClose();
+  const bb = e.target.closest('[data-buy]'); if (bb) return buy(Number(bb.dataset.buy));
+  if (e.target.closest('#lang')) { lang = lang === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('hold_lang', lang); } catch (x) {} try { tc.uiOptions = { language: lang }; } catch (x) {} hap('light'); if (S) { render(); if ($('#wz').classList.contains('on')) wizard(wzi); } else load(); return; }
+  const x = e.target.closest('[data-ext]'); if (x) { hap('light'); try { tgw.openLink(x.dataset.ext); } catch (z) { window.open(x.dataset.ext, '_blank'); } return; }
+  const lk = e.target.closest('[data-link]'); if (lk) { e.preventDefault(); try { tgw.openLink(lk.dataset.link); } catch (x) { window.open(lk.dataset.link, '_blank'); } return; }
+  const o = e.target.closest('[data-open]'); if (o) { hap('light'); try { tgw.openTelegramLink(o.dataset.open); } catch (x) { window.open(o.dataset.open, '_blank'); } return; }
+  const k = e.target.closest('[data-task]'); if (k) { const r = await api('task', { key: k.dataset.task }); if (r.ok) { hap('ok'); toast(t('tTask')); load(); } else err(r); return; }
+  if (e.target.closest('#rcopy') || e.target.closest('#rl')) { try { await navigator.clipboard.writeText(S.me.link); } catch (x) {} const c = $('#rcopy'); c.textContent = t('copied'); c.classList.add('ok'); c.classList.remove('go'); hap('ok'); toast(t('tLink')); setTimeout(() => { c.textContent = t('copy'); c.classList.remove('ok'); c.classList.add('go'); }, 2000); return; }
+  if (e.target.closest('#rshare')) { const u = 'https://t.me/share/url?url=' + encodeURIComponent(S.me.link) + '&text=' + encodeURIComponent(t('shareT')); try { tgw.openTelegramLink(u); } catch (x) { window.open(u, '_blank'); } return; }
+  if (e.target.closest('#cancel')) { waiting = false; try { await api('cancel'); } catch (x) {} hap('light'); return load(); }
+  if (e.target.closest('#claim')) { const cb = e.target.closest('#claim'); if (cb.disabled) return; cb.disabled = true; const r = await api('claim'); if (r.ok) { hap('ok'); if (!r.again) confetti(); toast(t(r.auto ? 'tClaimAuto' : 'tClaim', { n: num(r.total) })); load(); } else { err(r); load(); } }
+});
+
+// ── золотая пыль и салют ──
+const fx = $('#fx'), g = fx.getContext('2d'); let W = 0, H = 0, dust = [], conf = [];
+const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size() { const r = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; fx.width = W * r; fx.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); }
+size(); addEventListener('resize', size);
+if (!calm) for (let i = 0; i < 36; i++) dust.push({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.7, v: .00002 + Math.random() * .00005, p: Math.random() * 6.28, d: (Math.random() - .5) * .00002 });
+function coins() {   // россыпь монет из живого блока при новой покупке
+  if (calm) return; const e = $('#live'); const r = e ? e.getBoundingClientRect() : { left: W / 2, top: H / 3, width: 0 };
+  for (let i = 0; i < 26; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, sp = 3 + Math.random() * 6; conf.push({ x: r.left + r.width / 2, y: r.top + 60, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 4 + Math.random() * 3, c: i % 3 ? '#e9c46a' : '#f7e2a0', life: .9, rot: Math.random() * 6 }); }
+}
+function confetti() {
+  if (calm) return; const cols = ['#f7e2a0', '#e9c46a', '#fff', '#7fd9a4', '#be9cf5'];
+  for (let i = 0; i < 120; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 1.9, sp = 5 + Math.random() * 9; conf.push({ x: W / 2, y: H * .6, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3 + Math.random() * 4, c: cols[i % cols.length], life: 1, rot: Math.random() * 6 }); }
+}
+let tprev = 0;
+function frame(ts) {
+  requestAnimationFrame(frame); if (document.hidden) return; const dt = Math.min(50, ts - tprev || 16); tprev = ts;
+  g.clearRect(0, 0, W, H);
+  for (const p of dust) { p.y -= p.v * dt; p.x += p.d * dt; p.p += dt * .002; if (p.y < -.03) { p.y = 1.03; p.x = Math.random(); } g.globalAlpha = .12 + .3 * (.5 + .5 * Math.sin(p.p)); g.fillStyle = '#f7e2a0'; g.beginPath(); g.arc(p.x * W, p.y * H, p.r, 0, 6.28); g.fill(); }
+  conf = conf.filter((c) => c.life > 0);
+  for (const c of conf) { c.vy += .28; c.vx *= .99; c.x += c.vx; c.y += c.vy; c.rot += .2; c.life -= .008; g.globalAlpha = Math.max(0, c.life); g.fillStyle = c.c; g.save(); g.translate(c.x, c.y); g.rotate(c.rot); g.fillRect(-c.r / 2, -c.r / 2, c.r, c.r * 1.6); g.restore(); }
+  g.globalAlpha = 1;
+}
+requestAnimationFrame(frame);
+load(); setInterval(load, 8000);
+})();
+</script>
+<script src="consent18.js?v=20261204" charset="utf-8" defer></script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>CROWN Airdrop Round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@2/dist/tonconnect-ui.min.js"></script>
+<style>
+:root{--gold:#e9c46a;--gold2:#f7e2a0;--gold3:#b9852f;--ink:#080d1f;--card:rgba(13,19,40,.78);--line:rgba(233,196,106,.18);--line2:rgba(255,255,255,.09);--txt:#efeee7;--mut:#9aa0b6;--ok:#7fd9a4;--bad:#ff8f7a;--serif:"Playfair Display",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--txt);font:13.5px/1.45 var(--sans);overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+#bg{position:fixed;inset:0;background:radial-gradient(80% 42% at 50% 0%,rgba(233,196,106,.22),transparent 70%),radial-gradient(60% 40% at 85% 75%,rgba(120,90,220,.12),transparent 70%),linear-gradient(180deg,#0b1230,#080d1f 55%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#app{position:relative;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wrap{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px}
+.me{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.ava{width:36px;height:36px;border-radius:50%;flex:none;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid var(--line);display:grid;place-items:center;font-weight:700}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.me{overflow:hidden}.nm{min-width:0;overflow:hidden}.nm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm span{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{flex:none;border:1px solid var(--line2);background:rgba(0,0,0,.25);color:var(--mut);border-radius:999px;padding:6px 10px;font-weight:700;font-size:12px}
+#tcbtn{min-height:36px;flex:none}
+.hero{text-align:center;margin:8px 0 14px}
+.coin{position:relative;width:118px;height:118px;margin:0 auto 2px}
+.coin:before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(233,196,106,.6),transparent 68%);filter:blur(16px);animation:glow 4s ease-in-out infinite}
+.coin img{position:relative;width:100%;height:100%;object-fit:contain;animation:spin 7s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes spin{0%,100%{transform:translateY(0) rotateY(0)}25%{transform:translateY(-6px) rotateY(18deg)}50%{transform:translateY(0) rotateY(0)}75%{transform:translateY(-6px) rotateY(-18deg)}}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--gold);letter-spacing:1.8px;text-transform:uppercase}
+.kick:before,.kick:after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.kick:after{transform:scaleX(-1)}
+h1{margin:3px 0 4px;font:800 27px/1.12 var(--serif);background:linear-gradient(100deg,var(--gold3),var(--gold2) 30%,#fff6d6 50%,var(--gold2) 70%,var(--gold3));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.sub{color:#c9c7bd;margin:0 16px;font-size:13.5px}
+.box{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:14px;margin-top:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.box h3{margin:0 0 6px;font:800 16.5px var(--serif);color:var(--gold2)}
+.box p{margin:0 0 8px;color:#cfcdc2;font-size:12.8px}
+.sec{font:800 17px var(--serif);color:var(--gold2);margin:18px 2px 2px}
+.secn{color:var(--mut);font-size:12.5px;margin:0 2px 8px}
+.pl{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pl b{font:800 26px/1 var(--serif);color:#fff;white-space:nowrap}.pl b small{font:700 12px var(--sans);color:var(--gold);margin-left:4px}
+.pl span{color:var(--mut);font-size:12px;text-align:right}
+.bar{height:9px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden;margin:10px 0 8px;position:relative}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .8s;position:relative;overflow:hidden}
+.bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 2.6s linear infinite}
+@keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.pn{font-size:12px;color:var(--mut)}.pn b{color:var(--txt)}
+/* когда закончится */
+.endb{border-color:var(--line)}
+.endb ul{margin:0 0 4px;padding:0;list-style:none}
+.endb li{position:relative;padding:3px 0 3px 22px;font-size:13px;color:#dcdacf}
+.endb li:before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.endb .or{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);padding-left:22px}
+.cdl{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);text-align:center;margin-top:12px}
+.cd{display:flex;justify-content:center;gap:7px;margin:7px 0 4px}
+.cd div{width:62px;padding:8px 0 6px;border-radius:12px;background:linear-gradient(180deg,rgba(26,34,66,.95),rgba(10,15,34,.95));border:1px solid var(--line);text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 18px rgba(0,0,0,.35)}
+.cd b{display:block;font:800 24px/1 var(--serif);color:var(--gold2);font-variant-numeric:tabular-nums}
+.cd b.fl{animation:flip .45s ease}
+@keyframes flip{0%{transform:translateY(-55%);opacity:0}100%{transform:none;opacity:1}}
+.cd span{font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+.note{text-align:center;font-size:12px;color:var(--mut);margin-top:8px}
+/* предложения */
+.of{position:relative;border-radius:18px;padding:1px;margin-top:10px;background:linear-gradient(160deg,var(--c),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04) 60%,var(--c));box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 24px -8px var(--c)}
+.ofi{position:relative;border-radius:17px;background:linear-gradient(180deg,rgba(22,30,60,.97),rgba(10,15,33,.98));padding:14px;overflow:hidden}
+.ofi:before{content:"";position:absolute;inset:0 0 auto 0;height:80px;background:radial-gradient(70% 100% at 50% 0%,var(--c),transparent 72%);opacity:.18;pointer-events:none}
+.of.top .ofi:after{content:"";position:absolute;top:-60%;left:-70%;width:50%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,240,190,.14),transparent);transform:rotate(18deg);animation:sweep 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,55%{left:-70%}100%{left:140%}}
+.oh{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
+.oh .pay{font-size:12px;color:var(--mut)}.oh .pay b{display:block;font:800 23px/1.05 var(--serif);color:#fff}.oh .pay b small{font:700 12px var(--sans);color:var(--gold);margin-left:4px}
+.x2{font:800 24px/1 var(--serif);color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:12px;padding:8px 12px;box-shadow:0 6px 16px rgba(233,196,106,.3);text-align:center}
+.x2 small{display:block;font:700 9px var(--sans);letter-spacing:.8px;text-transform:uppercase;margin-top:2px}
+.sum{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;align-items:center;gap:6px;margin:13px 0 10px;text-align:center}
+.sum div{background:rgba(0,0,0,.3);border:1px solid var(--line2);border-radius:11px;padding:8px 2px}
+.sum div b{display:block;font:800 16px var(--serif);font-variant-numeric:tabular-nums}.sum div span{font-size:10.5px;color:var(--mut)}
+.sum .bn b{color:var(--ok)}.sum .tt{border-color:var(--c);background:rgba(233,196,106,.1)}.sum .tt b{color:var(--gold2);font-size:19px}
+.sum i{font-style:normal;color:var(--mut);font-weight:800}
+.when{font-size:12px;color:#cfcdc2;text-align:center;margin-bottom:8px}.when b{color:var(--gold2)}
+.fee{font-size:11.5px;color:var(--mut);text-align:center;margin:0 4px 10px;line-height:1.4}.fee b{color:#cfcdc2}
+.buy{position:relative;display:block;width:100%;border:0;border-radius:12px;padding:13px 8px;font-weight:800;font-size:15px;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#cf9c3c);box-shadow:0 8px 20px rgba(233,196,106,.24),inset 0 1px 0 rgba(255,255,255,.55);overflow:hidden;transition:transform .12s}
+.buy:active{transform:scale(.98)}
+.buy:after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sh 3.4s ease-in-out infinite}
+@keyframes sh{0%,60%{left:-40%}100%{left:130%}}
+.buy:disabled{filter:grayscale(.6);opacity:.55}
+.donetag{text-align:center;font-weight:800;padding:11px;border-radius:12px;background:rgba(63,174,108,.14);border:1px solid rgba(63,174,108,.42);color:var(--ok)}
+.mine{border-color:var(--line)}
+.big{text-align:center;margin:4px 0 2px}.big span{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.big b{font:800 34px/1.1 var(--serif);color:var(--gold2);text-shadow:0 0 18px rgba(233,196,106,.35)}.big b small{font:700 14px var(--sans);color:var(--gold);margin-left:5px}
+.st{text-align:center;font-weight:800;padding:9px;border-radius:10px;margin-bottom:10px}
+.st.hold{background:rgba(233,196,106,.12);color:var(--gold2);border:1px solid var(--line)}
+.st.ready{background:rgba(63,174,108,.16);color:var(--ok);border:1px solid rgba(63,174,108,.45)}
+.st.void{background:rgba(255,143,122,.12);color:var(--bad);border:1px solid rgba(255,143,122,.4)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.row:last-child{border-bottom:0}.row span{color:var(--mut)}.row b{text-align:right}
+.keep{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,157,107,.08);border:1px solid rgba(255,157,107,.35);font-size:12.5px;color:#f1d6c6}
+.keep b{color:#ffcfa8}
+.task{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line2)}.task:last-child{border-bottom:0}
+.task .t{flex:1;min-width:0}.task .t b{display:block;font-size:13.5px;font-weight:600}
+.chips{display:flex;gap:5px;margin-top:3px;flex-wrap:wrap}.chips i{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(63,174,108,.15);color:var(--ok)}.chips i+i{background:rgba(233,196,106,.14);color:var(--gold2)}
+.b{border:1px solid var(--line2);background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.b.go{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1606;border:0}
+.b.ok{background:rgba(63,174,108,.18);border-color:rgba(63,174,108,.5);color:var(--ok)}
+.fr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 10px}
+.fr div{background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:12px;padding:9px 4px;text-align:center}
+.fr b{display:block;font:800 20px var(--serif)}.fr span{font-size:10.5px;color:var(--mut)}
+.link{background:rgba(0,0,0,.32);border:1px dashed rgba(233,196,106,.35);border-radius:10px;padding:9px 10px;font-size:12px;color:#c9d4ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ol{margin:0;padding-left:20px;color:#cfcdc2;font-size:12.8px}ol li{margin:5px 0}
+.disc{color:var(--mut);font-size:11px;line-height:1.45;padding:12px 4px 0}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0;position:relative}
+.how div{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:13px;padding:10px 4px 8px;text-align:center}
+.how div:not(:last-child):after{content:"›";position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:800;z-index:1}
+.how i{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 5px;border-radius:50%;font-style:normal;font-weight:800;font-size:12.5px;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.how b{display:block;font-size:11.5px;line-height:1.25}.how span{display:block;font-size:10px;color:var(--mut);line-height:1.25;margin-top:2px}
+.howbtn{display:block;width:100%;margin-top:7px;border:1px solid var(--line);background:rgba(233,196,106,.08);color:var(--gold2);border-radius:11px;padding:9px;font-weight:700;font-size:12.5px}
+#wz{position:fixed;inset:0;z-index:45;background:rgba(4,6,14,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+#wz.on{display:flex}
+.wzc{width:100%;max-width:400px;background:linear-gradient(180deg,#18214a,#0d1228);border:1px solid var(--line);border-radius:22px;padding:20px 18px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:wzin .3s ease}
+@keyframes wzin{from{transform:translateY(20px) scale(.97);opacity:0}}
+.wzn{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:800}
+.wzc h2{margin:4px 0 6px;font:800 22px/1.15 var(--serif);color:var(--gold2)}
+.wzc p{margin:0 0 6px;color:#d5d3c8;font-size:13.5px;line-height:1.5}
+.wzv{height:132px;display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 10px}
+.wzv img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));animation:spin 7s ease-in-out infinite}
+.wzv .chip{background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:13px;padding:10px 12px;min-width:74px}
+.wzv .chip b{display:block;font:800 21px var(--serif)}.wzv .chip span{font-size:10.5px;color:var(--mut)}
+.wzv .chip.g b{color:var(--ok)}.wzv .chip.t{border-color:var(--gold);background:rgba(233,196,106,.12)}.wzv .chip.t b{color:var(--gold2)}
+.wzv em{font-style:normal;font-weight:800;color:var(--gold);font-size:20px}
+.wzv .ic{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.2),rgba(255,255,255,.03));border:1px solid var(--line)}
+.wzl{text-align:left;margin:0 auto;max-width:320px;padding:0;list-style:none}
+.wzl li{position:relative;padding:4px 0 4px 22px;font-size:13px;color:#d5d3c8}
+.wzl li:before{content:"";position:absolute;left:4px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.wzd{display:flex;justify-content:center;gap:6px;margin:12px 0}.wzd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:.2s}.wzd i.on{width:18px;border-radius:4px;background:var(--gold)}
+.wzb{display:grid;grid-template-columns:auto 1fr;gap:8px}.wzb .b{padding:12px 14px}.wzb .buy{margin:0}
+.spin{width:26px;height:26px;border:3px solid rgba(255,255,255,.14);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;margin:8px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wait{text-align:center;padding:10px;border-radius:12px;background:rgba(233,196,106,.08);border:1px solid var(--line);margin-top:10px;font-size:12.8px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:#000e;border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.wrap{padding-left:12px;padding-right:12px}
+.hero{margin:4px 0 10px}.coin{width:84px;height:84px}h1{font-size:23px;margin:2px 0 3px}.sub{font-size:12.8px;margin:0 10px}.kick{font-size:11px}
+.box{padding:11px 12px;margin-top:8px;border-radius:14px}.box h3{font-size:15px;margin-bottom:4px}
+.sec{font-size:15.5px;margin:14px 2px 1px}.secn{font-size:12px;margin-bottom:6px}
+.how{margin-top:8px;gap:5px}.how div{padding:7px 3px 6px;border-radius:11px}.how i{width:22px;height:22px;font-size:11.5px;margin-bottom:3px}.how b{font-size:11px}.how span{font-size:9.5px}
+.howbtn{padding:7px;margin-top:6px;font-size:12px}
+.pl b{font-size:22px}.bar{height:7px;margin:8px 0 6px}
+.endb li{font-size:12.5px;padding:2px 0 2px 20px}.endb li:before{top:8px}.note{font-size:11.5px;margin-top:6px}
+.cd div{width:56px;padding:6px 0 5px;border-radius:10px}.cd b{font-size:21px}.cd span{font-size:9px}.cdl{margin-top:9px}
+.of{margin-top:8px;border-radius:16px}.ofi{padding:11px 12px;border-radius:15px}
+.oh .pay b{font-size:20px}.x2{font-size:20px;padding:6px 10px;border-radius:10px}.x2 small{font-size:8.5px}
+.sum{margin:9px 0 7px;gap:5px}.sum div{padding:6px 2px;border-radius:10px}.sum div b{font-size:15px}.sum .tt b{font-size:17px}.sum div span{font-size:10px}
+.when{font-size:11.8px;margin-bottom:5px}.fee{font-size:10.8px;margin:0 2px 8px;line-height:1.35}
+.buy{padding:11px 8px;font-size:14.5px;border-radius:11px}
+.big b{font-size:29px}.task{padding:7px 0}.task .t b{font-size:13px}.fr div{padding:7px 4px}.fr b{font-size:18px}
+ol{font-size:12.3px}ol li{margin:4px 0}
+.tok{display:flex;align-items:center;gap:10px}.tok img{width:34px;height:34px;flex:none}
+.tok b{display:block;font-size:13px}.tok span{display:block;font-size:11.5px;color:var(--mut);line-height:1.35}
+.lnk{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.lnk a{font-size:11.5px;font-weight:700;color:var(--gold2);text-decoration:none;border:1px solid var(--line);background:rgba(233,196,106,.07);border-radius:999px;padding:4px 10px}
+.own{margin-top:8px;font-size:11.8px;color:#cfcdc2;border-top:1px solid var(--line2);padding-top:8px}
+.live{position:relative;border-radius:16px;padding:1px;margin-top:8px;background:linear-gradient(140deg,rgba(233,196,106,.7),rgba(255,255,255,.05) 35%,rgba(127,217,164,.5));overflow:hidden}
+.live.rst{animation:rst 1.2s ease}
+@keyframes rst{0%{box-shadow:0 0 0 0 rgba(233,196,106,.9)}40%{box-shadow:0 0 0 12px rgba(233,196,106,0),0 0 40px rgba(233,196,106,.7)}100%{box-shadow:0 0 0 0 rgba(233,196,106,0)}}
+.livei{border-radius:15px;background:linear-gradient(180deg,rgba(20,27,56,.97),rgba(9,13,30,.98));padding:11px 12px}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lv{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:var(--ok)}
+.lv i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(127,217,164,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,217,164,.7)}70%{box-shadow:0 0 0 9px rgba(127,217,164,0)}100%{box-shadow:0 0 0 0 rgba(127,217,164,0)}}
+.lh span{font-size:11.5px;color:var(--mut)}
+.lt{text-align:center;font:800 14.5px var(--serif);color:var(--gold2);margin:8px 0 0}
+.live .cd{margin:6px 0 6px}.live .cd b.rs{animation:rs .9s ease}
+@keyframes rs{0%{transform:scale(1.5);color:#fff;text-shadow:0 0 18px #fff}100%{transform:none}}
+.tb{height:5px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden}
+.tb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ff8f7a,var(--gold),var(--ok));background-size:480px 100%;transition:width 1s linear}
+.lnote{text-align:center;font-size:11.5px;color:var(--mut);margin-top:6px}
+.feed{margin-top:9px;border-top:1px solid var(--line2);padding-top:7px;max-height:176px;overflow:hidden;position:relative}
+.feed:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(180deg,transparent,rgba(9,13,30,.98));pointer-events:none}
+.fi{display:flex;align-items:center;gap:9px;padding:5px 0}
+.fi.new{animation:fin .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes fin{0%{transform:translateY(-22px) scale(.96);opacity:0;background:rgba(233,196,106,.25)}60%{background:rgba(233,196,106,.14)}100%{transform:none;opacity:1;background:transparent}}
+.fa{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:12px;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.fi.mine .fa{background:linear-gradient(180deg,#b6f3cf,var(--ok))}
+.fn{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fn b{font-weight:700}.fn em{font-style:normal;color:var(--ok);font-weight:700}
+.ft{flex:none;font-size:11px;color:var(--mut)}
+.fe{text-align:center;color:var(--mut);font-size:12.5px;padding:8px 0 2px}
+.q{display:inline-flex;align-items:center;gap:7px;margin-top:9px;border:1px solid var(--line);background:rgba(233,196,106,.09);color:var(--gold2);border-radius:999px;padding:6px 13px 6px 7px;font-weight:700;font-size:12.5px}
+.q i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-weight:800;font-size:12px;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.qm{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;font-size:10px;font-weight:800;color:#1c1606;background:var(--gold);margin-left:4px;vertical-align:1px;cursor:pointer}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 8px}
+.tl a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:13px;color:var(--txt);border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:11px;padding:10px 6px}
+.tl a.m{grid-column:1/-1;color:#1c1606;border:0;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.ta{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;text-align:left}
+.ta span{flex:1;font-size:11px;word-break:break-all;color:#c9d4ff}.ta em{font-style:normal;display:block;font-size:10px;color:var(--mut)}
+.all{margin-top:8px;padding:9px 11px;border-radius:12px;background:rgba(63,174,108,.1);border:1px solid rgba(63,174,108,.38);font-size:12.3px;color:#d9efe2;line-height:1.4}
+.all b{color:var(--ok)}
+.fq{border-bottom:1px solid var(--line2)}.fq:last-child{border-bottom:0}
+.fq button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 0;font-weight:700;font-size:13px;color:var(--txt)}
+.fq button i{flex:none;font-style:normal;color:var(--gold);font-size:17px;transition:transform .2s}
+.fq.on button i{transform:rotate(45deg)}
+.fq p{display:none;margin:0 0 10px;color:#cfcdc2;font-size:12.6px;line-height:1.45}.fq.on p{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.rtag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font:800 10.5px var(--sans);letter-spacing:1px;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold));vertical-align:2px}
+.usd{font-size:12px;color:var(--mut);margin-top:3px}.usd b{color:#e9e2c8;font-weight:700}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.stats3 div{background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:11px;padding:7px 4px;text-align:center}
+.stats3 b{display:block;font:800 16px var(--serif);color:#fff}.stats3 span{font-size:10.5px;color:var(--mut)}
+.r1b{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(63,174,108,.1);border:1px solid rgba(63,174,108,.4)}
+.r1b div{flex:1;font-size:12.5px;color:#d9efe2}.r1b b{color:var(--ok)}
+.ex{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line2)}.ex:last-child{border-bottom:0}
+.ex .p{flex:none;min-width:52px;text-align:center;font:800 15px var(--serif);padding:5px 6px;border-radius:9px;background:rgba(255,255,255,.06);color:var(--mut);border:1px solid var(--line2)}
+.ex.on .p{color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent}
+.ex .d{flex:1;min-width:0}.ex .d b{display:block;font-size:13px}.ex .d span{display:block;font-size:11.5px;color:var(--mut);line-height:1.35}
+.ex .s{flex:none;font-size:11px;font-weight:800;color:var(--mut)}.ex.on .s{color:var(--ok)}
+.trs{display:grid;gap:7px;margin-top:10px}
+.tr{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--line2)}
+.tr .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1c1606;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.tr.void .k,.tr.wait .k{background:rgba(255,255,255,.1);color:var(--mut)}
+.tr .i{flex:1;min-width:0}.tr .i b{display:block;font-size:13.5px}.tr .i span{display:block;font-size:11.5px;color:var(--mut)}
+.tr .buy{width:auto;padding:9px 12px;font-size:13px}
+.tr .tag{font-size:11.5px;font-weight:800;color:var(--ok)}
+.tnote{font-size:10.5px;color:var(--mut);margin-top:2px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="app"><div class="wrap">
+  <div class="top"><div class="me"><div class="ava" id="ava"></div><div class="nm"><b id="nm"></b><span id="nw"></span></div></div><button class="lang" id="lang"></button><div id="tcbtn"></div></div>
+  <div id="main"><div class="spin" style="margin-top:90px"></div></div>
+</div></div>
+<div id="wz"><div class="wzc" id="wzc"></div></div>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+<script>
+(function () {
+"use strict";
+const T = {
+ru: {
+  kick: 'CROWN Holders Airdrop', round: 'Раунд 2', h1: 'Второй раунд: удвойте CROWN', sub: 'Купите CROWN, не продавайте и получите столько же сверху, до ×{b} по токенам. Плюс прибавки до +{x}% к бонусу.',
+  r1T: 'Раунд 1: ваш бонус {n} CROWN ждёт', r1Btn: 'Забрать', r1Paid: 'Раунд 1: бонус выплачен',
+  left: 'осталось в пуле бонусов', of: 'из', parts: 'Участников', vol: 'Куплено', inUsd: 'Это около', perGram: 'по курсу пула',
+  liveT: 'Последние покупки', liveEnd: 'Раунд завершится через', liveNote: 'Каждая покупка возвращает таймер на {d}', liveNone: 'Покупок во втором раунде ещё не было. Станьте первым.', liveBuy: 'купил', liveFor: 'за', liveYou: 'вы', testMode: 'Закрытый тест: раунд виден только вам. Таймер завершения и отбивки в чат включатся при открытии для всех.',
+  agoNow: 'только что', agoM: '{n} мин назад', agoH: '{n} ч назад', agoD: '{n} д назад',
+  ended: 'Раунд 2 завершён. Бонус открывается тремя частями.', endedPool: 'Пул разобран, раунд 2 завершён. Бонус открывается тремя частями.',
+  d: 'дней', h: 'часов', m: 'минут', s: 'секунд',
+  choose: 'Выберите покупку', chooseN: 'Каждую сумму можно купить один раз, вместе до {c} GRAM на аккаунт и кошелёк.', more: 'Докупить', moreN: 'Бонус пересчитается по общей сумме, ваше место сохранится.',
+  pay: 'Вы платите', yours: 'по токенам', buyL: 'купите', bonusL: 'бонус', totalL: 'CROWN всего', plusPct: 'плюс ваши прибавки +{p}%',
+  fee: 'В кошельке вы подтвердите около <b>{s} GRAM</b>: {a} на покупку и запас на комиссию сети. Из запаса тратится около 0,01 GRAM, остальное возвращается.',
+  buyBtn: 'Купить за {a} GRAM', bought: '✓ Куплено', boughtFor: 'Покупка на',
+  wait: 'Ждём вашу покупку в блокчейне. Обычно меньше минуты.', waitNo: 'Не оплатили? Ничего не спишется, счёт сам снимется', waitIn: 'через', waitBtn: 'Я не оплатил, убрать',
+  stHold: 'Бонус копится', stWait: 'Бонус открывается частями', stVoid: 'Вы выбыли: баланс кошелька опустился ниже {n} CROWN', stDone: 'Все части бонуса запрошены',
+  big: 'Ваши CROWN с бонусом', bigVoid: 'Куплено вами', youBought: 'Вы купили за {t} GRAM', bBase: 'Бонус за покупку (×{m})', bExtra: 'Прибавки к бонусу (+{p}%)', bTotal: 'Бонус всего', yourNo: 'Ваш номер', bar: 'Планка баланса',
+  keep: 'Держите на кошельке не меньше <b>{n} CROWN</b> до последней части бонуса: это баланс на момент первой покупки плюс всё купленное в раунде 2. Если баланс станет меньше, вы выбываете и незабранные части аннулируются.',
+  trT: 'Три части бонуса', trN: 'Отсчёт идёт от завершения раунда: через {a}, {b} и {c} дней.', trPart: 'Часть {n}', trAfter: 'через {d} после завершения раунда', trAt: 'откроется {t}', trWait: 'ждёт завершения раунда', trClaim: 'Забрать', trQueued: 'отправляется', trPaid: 'выплачено ✓', trApproval: 'на проверке', trCheck: 'проверяется', trVoid: 'аннулирована',
+  exT: 'Прибавки к бонусу', exN: 'Проценты добавляются к вашему бонусу. Итог фиксируется в момент завершения раунда.',
+  exR1: 'Держатель раунда 1 без продаж', exR1s: 'на кошельке раунда 1 не меньше полученного в нём ({n} CROWN), проверяем по блокчейну', exR1no: 'вы не участвовали в раунде 1',
+  exFirst: 'Первые {n} участников', exFirsts: 'по номеру первой покупки во втором раунде', exNft: 'Владелец Genesis NFT', exNfts: 'NFT коллекции Genesis на кошельке участия',
+  exRef: 'Друзья', exRefs: '+{p}% за каждого друга, который купил, до +{m}%', exTask: 'Задания', exTasks: '+{p}% за каждое',
+  will: 'будет', pvNeed: 'подключите кошелёк, чтобы проверить', pvR1no: 'на кошельке раунда 1 …{w} сейчас {b} из нужных {n} CROWN', pvR1ok: 'кошелёк раунда 1 …{w}: {b} из нужных {n} CROWN. Не продавайте до конца раунда', pvR1w: 'Покупать можно с любого кошелька, но CROWN раунда 1 должны лежать на …{w}', pvNft0: 'NFT не найден на кошельке …{w}', pvNft1: 'NFT найден на кошельке …{w}. Участвуйте с него', yes: 'есть', no: 'нет', check: 'Проверить', open: 'Открыть', done: '✓ Готово',
+  tasks: 'Задания', tasksN: 'Каждое добавляет +{p}% к бонусу.', visitNote: 'Подписку мы проверить не можем, засчитываем переход по ссылке', chatNote: 'Бот проверяет участие в чате', gameNote: 'Засчитываем действие после входа в раунд 2',
+  friends: 'Друзья', friendsN: 'За каждого друга, который купит по вашей ссылке: +{p}% к бонусу, до +{m}%.', fIn: 'зашли', fBuy: 'купили', fPct: 'к бонусу', copy: 'Скопировать ссылку', copied: '✓ Скопировано', share: 'Поделиться', shareT: 'CROWN Holders Airdrop, раунд 2: купи CROWN, держи и получи столько же сверху',
+  rules: 'Правила раунда 2',
+  ru1: 'Покупки: {a} GRAM, каждую один раз, вместе до {c} GRAM на аккаунт и кошелёк. Покупка идёт на бирже с вашего кошелька, токены сразу ваши.',
+  ru2: 'Бонус из пула {p} CROWN: итог по токенам {t}. Сверху прибавки в процентах к бонусу.',
+  ru3: 'Считаются только CROWN, купленные через аирдроп. То, что уже лежало на кошельке, в бонус не входит.',
+  ru4: 'Планка баланса: баланс CROWN на кошельке в момент первой покупки раунда 2 плюс всё купленное в раунде 2. Если до последней части бонуса баланс опустится ниже планки, вы выбываете: бонус и незабранные части аннулируются.',
+  ru5: 'Раунд завершается, когда разобран пул или {d} подряд нет ни одной покупки.',
+  ru6: 'Бонус открывается тремя равными частями: через {a}, {b} и {c} дней после завершения. Каждую часть забираете своей кнопкой, CROWN приходят на кошелёк автоматически.',
+  disc: 'Это игровая акция Crownville. Бонус не является доходом или инвестицией, мы не обещаем роста цены токена. Курс CROWN может как расти, так и падать.',
+  soon: 'Скоро', soonTg: 'Откройте страницу из Telegram.', soonClosed: 'Второй раунд пока закрыт.',
+  tOk: 'Покупка засчитана, бонус начислен', tCancel: 'Покупка отменена, ничего не списано', tTask: 'Задание засчитано', tLink: 'Ссылка скопирована', tClaim: 'Часть {n} CROWN отправляется на ваш кошелёк', tErr: 'Не получилось, попробуйте ещё раз',
+  e_already: 'Вы уже участвуете', e_wallet_used: 'Этот кошелёк уже участвует с другого аккаунта', e_ended: 'Раунд завершён', e_pool_empty: 'Пул разобран', e_chain: 'Блокчейн не ответил, попробуйте ещё раз', e_swap: 'Не удалось собрать обмен, попробуйте позже', e_not_done: 'Пока не засчитано. Выполните действие после входа в раунд 2 и нажмите «Проверить» ещё раз', e_not_visited: 'Сначала нажмите «Открыть» и перейдите по ссылке', e_too_fast: 'Перейдите по ссылке и вернитесь, затем нажмите «Проверить»', e_cant_check: 'Проверка сейчас недоступна, попробуйте позже', e_not_ready: 'Эта часть ещё не открылась', e_bad_amount: 'Такой суммы нет', e_other_wallet: 'Докупать можно только с того же кошелька', e_cap: 'Эта сумма уже куплена', e_void: 'Баланс кошелька опустился ниже планки, вы выбыли', e_busy: 'Заявка уже обрабатывается', e_closed: 'Второй раунд пока закрыт' },
+en: {
+  kick: 'CROWN Holders Airdrop', round: 'Round 2', h1: 'Round 2: double your CROWN', sub: 'Buy CROWN, hold it and get the same amount on top, up to ×{b} in tokens. Plus boosts of up to +{x}% to your bonus.',
+  r1T: 'Round 1: your bonus of {n} CROWN is waiting', r1Btn: 'Claim', r1Paid: 'Round 1: bonus paid',
+  left: 'left in the bonus pool', of: 'of', parts: 'Participants', vol: 'Bought', inUsd: 'About', perGram: 'at the pool rate',
+  liveT: 'Latest purchases', liveEnd: 'The round ends in', liveNote: 'Every purchase resets the timer to {d}', liveNone: 'No purchases in round 2 yet. Be the first.', liveBuy: 'bought', liveFor: 'for', liveYou: 'you', testMode: 'Closed test: only you can see this round. The end timer and chat posts turn on when it opens to everyone.',
+  agoNow: 'just now', agoM: '{n} min ago', agoH: '{n} h ago', agoD: '{n} d ago',
+  ended: 'Round 2 is over. The bonus unlocks in three parts.', endedPool: 'The pool is claimed, round 2 is over. The bonus unlocks in three parts.',
+  d: 'days', h: 'hours', m: 'min', s: 'sec',
+  choose: 'Choose your purchase', chooseN: 'Each amount once, up to {c} GRAM in total per account and wallet.', more: 'Buy more', moreN: 'The bonus is recalculated on the total, your place stays.',
+  pay: 'You pay', yours: 'in tokens', buyL: 'you buy', bonusL: 'bonus', totalL: 'CROWN total', plusPct: 'plus your boosts +{p}%',
+  fee: 'In the wallet you will confirm about <b>{s} GRAM</b>: {a} for the purchase plus a network fee reserve. About 0.01 GRAM of it is spent, the rest comes back.',
+  buyBtn: 'Buy for {a} GRAM', bought: '✓ Bought', boughtFor: 'Purchase for',
+  wait: 'Waiting for your purchase on the blockchain. Usually under a minute.', waitNo: 'Did not pay? Nothing is charged, the invoice clears itself', waitIn: 'in', waitBtn: 'I did not pay, dismiss',
+  stHold: 'Your bonus is growing', stWait: 'Your bonus unlocks in parts', stVoid: 'You are out: the wallet balance fell below {n} CROWN', stDone: 'All parts of the bonus requested',
+  big: 'Your CROWN with bonus', bigVoid: 'You bought', youBought: 'You bought for {t} GRAM', bBase: 'Purchase bonus (×{m})', bExtra: 'Boosts (+{p}%)', bTotal: 'Total bonus', yourNo: 'Your number', bar: 'Balance floor',
+  keep: 'Keep at least <b>{n} CROWN</b> in your wallet until the last part of the bonus: that is your balance at the first purchase plus everything bought in round 2. If it goes lower, you are out and the unclaimed parts are cancelled.',
+  trT: 'Three parts of the bonus', trN: 'Counted from the end of the round: after {a}, {b} and {c} days.', trPart: 'Part {n}', trAfter: '{d} after the round ends', trAt: 'unlocks {t}', trWait: 'waits for the round to end', trClaim: 'Claim', trQueued: 'sending', trPaid: 'paid ✓', trApproval: 'under review', trCheck: 'being checked', trVoid: 'cancelled',
+  exT: 'Bonus boosts', exN: 'Percentages are added to your bonus. The total is fixed when the round ends.',
+  exR1: 'Round 1 holder who did not sell', exR1s: 'the round 1 wallet holds at least what it got there ({n} CROWN), checked on the blockchain', exR1no: 'you did not take part in round 1',
+  exFirst: 'First {n} participants', exFirsts: 'by the number of your first round 2 purchase', exNft: 'Genesis NFT holder', exNfts: 'a Genesis collection NFT in the wallet you joined with',
+  exRef: 'Friends', exRefs: '+{p}% for each friend who bought, up to +{m}%', exTask: 'Tasks', exTasks: '+{p}% each',
+  will: 'will apply', pvNeed: 'connect a wallet to check', pvR1no: 'round 1 wallet …{w} holds {b} of the {n} CROWN needed', pvR1ok: 'round 1 wallet …{w}: {b} of the {n} CROWN needed. Do not sell until the round ends', pvR1w: 'You can buy from any wallet, but the round 1 CROWN must stay on …{w}', pvNft0: 'No NFT found on wallet …{w}', pvNft1: 'NFT found on wallet …{w}. Join with it', yes: 'yes', no: 'no', check: 'Check', open: 'Open', done: '✓ Done',
+  tasks: 'Tasks', tasksN: 'Each adds +{p}% to your bonus.', visitNote: 'We cannot check the subscription, the link visit counts', chatNote: 'The bot checks chat membership', gameNote: 'Counts an action after you joined round 2',
+  friends: 'Friends', friendsN: 'For each friend who buys through your link: +{p}% to your bonus, up to +{m}%.', fIn: 'opened', fBuy: 'bought', fPct: 'to bonus', copy: 'Copy link', copied: '✓ Copied', share: 'Share', shareT: 'CROWN Holders Airdrop, round 2: buy CROWN, hold it and get the same amount on top',
+  rules: 'Round 2 rules',
+  ru1: 'Purchases: {a} GRAM, each once, up to {c} GRAM in total per account and wallet. You buy on an exchange from your own wallet, the tokens are yours right away.',
+  ru2: 'Bonus from the {p} CROWN pool: {t} in tokens. Boosts are added on top as a percentage of the bonus.',
+  ru3: 'Only CROWN bought through the airdrop count. What was already in the wallet does not earn a bonus.',
+  ru4: 'Balance floor: your CROWN balance at the first round 2 purchase plus everything bought in round 2. If the balance goes below it before the last part of the bonus, you are out: the bonus and unclaimed parts are cancelled.',
+  ru5: 'The round ends when the pool is claimed or after {d} in a row without purchases.',
+  ru6: 'The bonus unlocks in three equal parts: {a}, {b} and {c} days after the end. Each part has its own Claim button, CROWN arrive in your wallet automatically.',
+  disc: 'This is a Crownville game promotion. The bonus is not income or an investment, and we do not promise that the token price will grow. The CROWN rate can go up as well as down.',
+  soon: 'Soon', soonTg: 'Open this page from Telegram.', soonClosed: 'Round 2 is closed for now.',
+  tOk: 'Purchase counted, bonus added', tCancel: 'Purchase cancelled, nothing was charged', tTask: 'Task counted', tLink: 'Link copied', tClaim: 'Part of {n} CROWN is being sent to your wallet', tErr: 'Something went wrong, please try again',
+  e_already: 'You are already taking part', e_wallet_used: 'This wallet already takes part from another account', e_ended: 'The round is over', e_pool_empty: 'The pool is claimed', e_chain: 'The blockchain did not respond, try again', e_swap: 'Could not build the swap, try later', e_not_done: 'Not counted yet. Do the action after joining round 2 and tap Check again', e_not_visited: 'Tap Open and follow the link first', e_too_fast: 'Follow the link and come back, then tap Check', e_cant_check: 'The check is unavailable now, try later', e_not_ready: 'This part is not unlocked yet', e_bad_amount: 'No such amount', e_other_wallet: 'You can only buy more from the same wallet', e_cap: 'This amount is already bought', e_void: 'The wallet balance fell below the floor, you are out', e_busy: 'Your request is already being processed', e_closed: 'Round 2 is closed for now' } };
+const tgw = window.Telegram && window.Telegram.WebApp;
+try { tgw.ready(); tgw.expand(); tgw.setHeaderColor && tgw.setHeaderColor('#0b1230'); tgw.setBackgroundColor && tgw.setBackgroundColor('#080d1f'); } catch (e) {}
+const initData = (tgw && tgw.initData) || '';
+const startParam = (tgw && tgw.initDataUnsafe && tgw.initDataUnsafe.start_param) || '';
+const ulang = (tgw && tgw.initDataUnsafe && tgw.initDataUnsafe.user && tgw.initDataUnsafe.user.language_code) || navigator.language || 'en';
+let lang = /^(ru|uk|be|kk)/i.test(ulang) ? 'ru' : 'en'; try { lang = localStorage.getItem('hold_lang') || lang; } catch (e) {}
+try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'ru' || q === 'en') lang = q; } catch (e) {}
+const t = (k, v) => String((T[lang] || T.en)[k] || T.en[k] || k).replace(/\{(\w+)\}/g, (_, x) => (v && v[x] != null ? v[x] : ''));
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const loc = () => (lang === 'ru' ? 'ru-RU' : 'en-US');
+const num = (n) => Number(n).toLocaleString(loc(), { maximumFractionDigits: 2 });
+const int = (n) => Number(Math.floor(n)).toLocaleString(loc());
+const span = (d) => { const ru = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c); return lang === 'ru' ? ru(d, 'день', 'дня', 'дней') : d + ' day' + (d === 1 ? '' : 's'); };
+const dt = (ms) => new Date(ms).toLocaleString(loc(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const hap = (k) => { try { k === 'ok' ? tgw.HapticFeedback.notificationOccurred('success') : tgw.HapticFeedback.impactOccurred(k || 'light'); } catch (e) {} };
+let S = null, toastT = 0, waiting = false;
+function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 3600); }
+async function api(p, body) { const r = await fetch('api/r2/' + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ initData, startParam }, body || {})) }); return r.json(); }
+function report(m) { try { fetch('api/log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData, msg: 'r2: ' + String(m).slice(0, 690) }) }); } catch (e) {} }
+window.addEventListener('error', (e) => report('onerror: ' + (e.message || '') + ' :' + e.lineno));
+const err = (r) => { const k = 'e_' + (r && r.error); toast(T.en[k] ? t(k) : t('tErr')); hap('heavy'); };
+const U = tgw && tgw.initDataUnsafe && tgw.initDataUnsafe.user;
+(function who() {
+  const a = $('#ava'); if (!U) { $('.me').style.visibility = 'hidden'; return; }
+  const name = [U.first_name, U.last_name].filter(Boolean).join(' ') || (U.username ? '@' + U.username : '');
+  $('#nm').textContent = name || 'Player'; a.textContent = (name || 'P').trim().slice(0, 1).toUpperCase();
+  if (U.photo_url) { const i = new Image(); i.onload = () => { a.textContent = ''; a.appendChild(i); }; i.src = U.photo_url; }
+})();
+let tc = null;
+function paintHead() { const e = $('#nw'), w = tc && tc.account; e.textContent = w ? (lang === 'ru' ? 'кошелёк ✓' : 'wallet ✓') : (lang === 'ru' ? 'нет кошелька' : 'no wallet'); e.style.color = w ? 'var(--ok)' : ''; $('#lang').textContent = lang === 'ru' ? 'EN' : 'RU'; document.documentElement.lang = lang; }
+try {
+  const MAN = new URL('tonconnect-manifest.json', location.href).href;
+  const store = { setItem: async (k, v) => localStorage.setItem('hold_' + k, v), getItem: async (k) => localStorage.getItem('hold_' + k), removeItem: async (k) => localStorage.removeItem('hold_' + k) };
+  let conn = null; try { if (TON_CONNECT_UI.TonConnect) conn = new TON_CONNECT_UI.TonConnect({ manifestUrl: MAN, storage: store }); } catch (e) { conn = null; }
+  tc = new TON_CONNECT_UI.TonConnectUI(conn ? { connector: conn, buttonRootId: 'tcbtn' } : { manifestUrl: MAN, buttonRootId: 'tcbtn' }); tc.uiOptions = { language: lang, twaReturnUrl: 'https://t.me/NewCrownAirdropBot' }; tc.onStatusChange(paintHead);
+} catch (e) {}
+paintHead();
+function waitWallet() {
+  return new Promise((res) => {
+    if (tc.account) return res(tc.account);
+    let off = null, offM = null, done = false;
+    const fin = (v) => { if (done) return; done = true; try { off && off(); offM && offM(); } catch (e) {} res(v); };
+    off = tc.onStatusChange((w) => { if (w && w.account) fin(w.account); });
+    offM = tc.onModalStateChange((s) => { if (s.status === 'closed') setTimeout(() => fin(tc.account || null), 400); });
+    tc.openModal();
+  });
+}
+const COL = ['#a9bfd2', '#be9cf5', '#f2c75c'];
+const tiles = (p) => `<div class="cd">${['d', 'h', 'm', 's'].map((k) => `<div><b id="${p}-${k}">--</b><span>${t(k)}</span></div>`).join('')}</div>`;
+const maxPct = () => { const R = S.rules; return R.pctR1 + R.pctFirst + R.pctNft + R.pctRefMax + R.pctTask * S.tasks.length; };
+const usd = (crown) => (S.usd && S.usd.crown ? '$' + int(crown * S.usd.crown) : '');
+function poolBox() {
+  const P = S.pool, pct = Math.min(100, P.used / P.total * 100), gram = S.rate ? P.left / S.rate : 0;
+  return `<div class="box"><div class="pl"><b>${int(P.left)}<small>CROWN</small></b><span>${t('left')}<br>${t('of')} ${int(P.total)}</span></div>
+    ${usd(P.left) ? `<div class="usd">${t('inUsd')} <b>${usd(P.left)}</b> · <b>${int(gram)} GRAM</b> ${t('perGram')}</div>` : ''}
+    <div class="bar"><i style="width:${Math.max(100 - pct, 2)}%"></i></div>
+    <div class="stats3"><div><b>${int(P.holders)}</b><span>${t('parts')}</span></div><div><b>${num(P.volume)}</b><span>${t('vol')}, GRAM</span></div><div><b>${num(pct)}%</b><span>${lang === 'ru' ? 'пула разобрано' : 'pool claimed'}</span></div></div></div>`;
+}
+const ago = (at) => { const m = Math.floor((Date.now() - at) / 60000); return m < 1 ? t('agoNow') : m < 60 ? t('agoM', { n: m }) : m < 1440 ? t('agoH', { n: Math.floor(m / 60) }) : t('agoD', { n: Math.floor(m / 1440) }); };
+function liveBox() {
+  const R = S.rules, E = S.event, F = S.feed || [];
+  const rows = F.slice(0, 6).map((x) => `<div class="fi ${x.me ? 'mine' : ''}"><div class="fa">${esc([...x.name.replace('@', '')][0] || '?').toUpperCase()}</div><div class="fn"><b>${esc(x.name)}</b>${x.me ? ' (' + t('liveYou') + ')' : ''} ${t('liveBuy')} <em>${int(x.crown)} CROWN</em> ${t('liveFor')} ${num(x.ton)} GRAM</div><div class="ft" data-at="${x.at}">${ago(x.at)}</div></div>`).join('');
+  const timer = E.ended ? `<div class="lt" style="color:var(--ok)">${t(E.reason === 'pool' ? 'endedPool' : 'ended')}</div>`
+    : !S.live ? `<div class="all" style="background:rgba(233,196,106,.08);border-color:var(--line);color:#e9e2c8">${t('testMode')}</div>`
+    : `<div class="lt">${t('liveEnd')}</div>${tiles('ie')}<div class="lnote">${t('liveNote', { d: span(R.idleDays) })}</div>`;
+  return `<div class="live" id="live"><div class="livei"><div class="lh"><span class="lv"><i></i>LIVE</span><span>${t('parts')}: <b style="color:var(--txt)">${int(S.pool.holders)}</b></span></div>${timer}<div class="feed">${rows || `<div class="fe">${t('liveNone')}</div>`}</div></div></div>`;
+}
+function r1Box() {
+  const r = S.r1; if (!r) return '';
+  if (r.status === 'ready' || r.status === 'claim') return `<div class="r1b"><div>${t('r1T', { n: `<b>${int(r.bonus)}</b>` })}</div><button class="b go" data-r1>${t('r1Btn')}</button></div>`;
+  return '';
+}
+function trList(p) {
+  const E = S.event;
+  return `<div class="trs">${p.tranches.map((x) => {
+    const po = x.payout, ps = po && po.status;
+    const right = x.status === 'ready' ? `<button class="buy" data-claim="${x.n}">${t('trClaim')}</button>`
+      : x.status === 'paid' || ps === 'paid' ? `<span class="tag">${t('trPaid')}</span>`
+      : x.status === 'claim' ? `<span class="tag" style="color:var(--gold2)">${ps === 'approval' || ps === 'held' ? t('trApproval') : ps === 'check' ? t('trCheck') : t('trQueued')}</span>`
+      : x.status === 'void' ? `<span class="tag" style="color:var(--bad)">${t('trVoid')}</span>` : '';
+    const sub = E.ended ? (x.status === 'wait' ? t('trAt', { t: dt(x.at) }) : dt(x.at)) : t('trAfter', { d: span(x.days) });
+    const tx = po && po.tx ? `<div class="tnote"><a data-ext="https://tonviewer.com/transaction/${esc(po.tx)}" style="color:var(--gold2)">tonviewer</a></div>` : '';
+    return `<div class="tr ${x.status}"><div class="k">${x.n}</div><div class="i"><b>${t('trPart', { n: x.n })}: ${int(x.amount)} CROWN</b><span>${sub}</span>${tx}</div>${right}</div>`;
+  }).join('')}</div>`;
+}
+function mine() {
+  const p = S.part; if (!p) return '';
+  const st = p.status, pc = S.pct, extra = p.total - p.bonus;
+  const head = st === 'void' ? `<div class="st void">${t('stVoid', { n: int(p.baseline) })}</div>` : st === 'done' ? `<div class="st ready">${t('stDone')}</div>` : `<div class="st hold">${t(S.event.ended ? 'stWait' : 'stHold')}</div>`;
+  const nextAt = st === 'hold' && S.event.ended ? (p.tranches.find((x) => x.status === 'wait') || {}).at : 0;
+  return `<div class="box mine">${head}
+    <div class="big"><span>${st === 'void' ? t('bigVoid') : t('big')}</span><b>${int(st === 'void' ? p.crown : p.crown + p.total)}<small>CROWN</small></b>${st !== 'void' && usd(p.crown + p.total) ? `<div class="usd">≈ <em style="font-style:normal;color:#e9e2c8;font-weight:700">${usd(p.crown + p.total)}</em></div>` : ''}</div>
+    ${nextAt ? `<div class="cdl">${lang === 'ru' ? 'Следующая часть через' : 'Next part in'}</div>${tiles('cd')}` : ''}
+    <div class="row"><span>${t('youBought', { t: num(p.ton) })}</span><b>${int(p.crown)} CROWN</b></div>
+    ${st !== 'void' ? `<div class="row"><span>${t('bBase', { m: num(1 + p.mult) })}</span><b style="color:var(--ok)">+${int(p.bonus)} CROWN</b></div>
+    <div class="row"><span>${t('bExtra', { p: num(pc.total) })}</span><b style="color:var(--ok)">+${int(extra)} CROWN</b></div>
+    <div class="row"><span>${t('bTotal')}</span><b style="color:var(--gold2)">${int(p.total)} CROWN</b></div>` : ''}
+    <div class="row"><span>${t('yourNo')}</span><b>№ ${p.pos}</b></div>
+    <div class="row"><span>${t('bar')}</span><b>${int(p.baseline)} CROWN</b></div>
+    ${st !== 'void' ? `<div class="sec" style="margin-top:12px">${t('trT')}</div><div class="secn">${t('trN', { a: S.rules.unlock[0], b: S.rules.unlock[1], c: S.rules.unlock[2] })}</div>${trList(p)}` : ''}
+    ${st === 'hold' ? `<div class="keep">${t('keep', { n: int(p.baseline) })}</div>` : ''}</div>`;
+}
+function offers() {
+  const R = S.rules, p = S.part;
+  if ((p && p.status !== 'hold') || !S.open) return '';
+  const cards = R.amounts.map((a, i) => {
+    const got = (S.bought || []).includes(a), o = S.options.find((x) => x.ton === a);
+    if (got) return `<div class="of" style="--c:${COL[i]};opacity:.7"><div class="ofi"><div class="oh"><div class="pay">${t('boughtFor')}<b>${num(a)}<small>GRAM</small></b></div></div><div class="donetag" style="margin-top:10px">${t('bought')}</div></div></div>`;
+    if (!o || !S.open) return '';
+    return `<div class="of ${i === R.amounts.length - 1 ? 'top' : ''}" style="--c:${COL[i]}"><div class="ofi">
+      <div class="oh"><div class="pay">${t('pay')}<b>${num(a)}<small>GRAM</small></b></div><div class="x2">×${num(1 + o.mult)}<small>${t('yours')}</small></div></div>
+      <div class="sum"><div><b>${o.est ? int(o.est) : '…'}</b><span>${t('buyL')}</span></div><i>+</i><div class="bn"><b>${o.est ? int(o.gain) : '…'}</b><span>${t('bonusL')}</span></div><i>=</i><div class="tt"><b>${o.est ? int(o.est + o.gain) : '…'}</b><span>${t('totalL')}</span></div></div>
+      ${S.pct.total ? `<div class="when">${t('plusPct', { p: num(S.pct.total) })}</div>` : ''}
+      <div class="fee">${t('fee', { s: num(a + R.gasTon), a: num(a) })}</div>
+      <button class="buy" data-buy="${a}" ${waiting ? 'disabled' : ''}>${t('buyBtn', { a: num(a) })}</button></div></div>`;
+  }).join('');
+  if (!cards.trim()) return '';
+  return `<div class="sec">${p ? t('more') : t('choose')}</div><div class="secn">${p ? t('moreN') : t('chooseN', { c: num(R.capTon) })}</div>
+    ${waiting || S.pending ? `<div class="wait"><div class="spin"></div>${t('wait')}<br><span style="color:var(--mut);font-size:12px">${t('waitNo')}${S.pending ? ' ' + t('waitIn') + ' <b id="pleft">--</b>' : ''}.</span><br><button class="b" id="cancel" style="margin-top:8px">${t('waitBtn')}</button></div>` : ''}${cards}`;
+}
+function extras() {
+  const R = S.rules, pc = S.pct, p = S.part;
+  const row = (on, val, title, sub, st) => `<div class="ex ${on ? 'on' : ''}"><div class="p">+${val}%</div><div class="d"><b>${title}</b><span>${sub}</span></div><div class="s">${st}</div></div>`;
+  const r1sub = S.r1 ? t('exR1s', { n: p && p.r1_need ? int(p.r1_need) : int((S.r1.crown || 0) + (S.r1.status === 'paid' ? S.r1.bonus : 0)) }) : t('exR1no');
+  const pv = p ? null : S.preview, note = (c, x) => x ? `<br><i style="color:${c};font-style:normal">${x}</i>` : '';
+  let r1st = p ? (pc.r1 ? t('yes') : t('no')) : '', r1n = '', nfst = p ? (pc.nft ? t('yes') : t('no')) : '', nfn = '';
+  if (pv) {
+    if (pv.r1_has && pv.r1_ok !== null) {
+      const v = { w: pv.r1_tail, b: int(pv.r1_bal || 0), n: int(pv.r1_need) };
+      r1st = pv.r1_ok ? t('will') : t('no'); r1n = note(pv.r1_ok ? 'var(--ok)' : 'var(--bad)', t(pv.r1_ok ? 'pvR1ok' : 'pvR1no', v));
+      if (pv.wallet_tail && pv.r1_tail && pv.wallet_tail !== pv.r1_tail) r1n += note('var(--mut)', t('pvR1w', v));
+    }
+    if (pv.nft === 1) { nfst = t('will'); nfn = note('var(--ok)', t('pvNft1', { w: pv.wallet_tail })); }
+    else if (pv.nft === 0) { nfst = t('no'); nfn = note('var(--bad)', t('pvNft0', { w: pv.wallet_tail })); }
+    else if (!pv.wallet_tail) nfn = note('var(--mut)', t('pvNeed'));
+  }
+  return `<div class="sec">${t('exT')}</div><div class="secn">${t('exN')}</div><div class="box" style="margin-top:0">
+    ${row(pc.r1, R.pctR1, t('exR1'), r1sub + r1n, r1st)}
+    ${row(pc.first, R.pctFirst, t('exFirst', { n: R.firstN }), t('exFirsts'), p ? (pc.first ? '№ ' + p.pos : t('no')) : '')}
+    ${row(pc.nft, R.pctNft, t('exNft'), t('exNfts') + nfn, nfst)}
+    ${row(pc.refs, num(pc.refs) + '/' + R.pctRefMax, t('exRef'), t('exRefs', { p: R.pctRef, m: R.pctRefMax }), '')}
+    ${row(pc.tasks, num(pc.tasks) + '/' + R.pctTask * S.tasks.length, t('exTask'), t('exTasks', { p: R.pctTask }), '')}</div>`;
+}
+function tasksBox() {
+  const R = S.rules;
+  return `<div class="sec">${t('tasks')}</div><div class="secn">${t('tasksN', { p: R.pctTask })}</div><div class="box" style="margin-top:0">${S.tasks.map((k) => {
+    const note = k.kind === 'visit' ? t('visitNote') : k.kind === 'chat' ? t('chatNote') : t('gameNote');
+    return `<div class="task"><div class="t"><b>${esc(k.name[lang] || k.name.en)}</b><div class="chips"><i>+${R.pctTask}%</i></div><div class="tnote">${note}</div></div>${k.done ? `<span class="b ok">${t('done')}</span>` : `<button class="b" data-open="${esc(k.url)}" data-kind="${k.kind}" data-key="${k.key}">${t('open')}</button><button class="b go" data-task="${k.key}">${t('check')}</button>`}</div>`;
+  }).join('')}</div>`;
+}
+function friendsBox() {
+  const R = S.rules;
+  return `<div class="sec">${t('friends')}</div><div class="secn">${t('friendsN', { p: R.pctRef, m: R.pctRefMax })}</div>
+    <div class="box" style="margin-top:0"><div class="fr"><div><b>${int(S.friends.invited)}</b><span>${t('fIn')}</span></div><div><b>${int(S.friends.bought)}</b><span>${t('fBuy')}</span></div><div><b style="color:var(--ok)">+${num(S.pct.refs)}%</b><span>${t('fPct')}</span></div></div>
+    <div class="link" id="rl">${esc(S.me.link.replace('https://', ''))}</div><div class="two"><button class="b go" id="rcopy">${t('copy')}</button><button class="b" id="rshare">${t('share')}</button></div></div>`;
+}
+function rulesBox() {
+  const R = S.rules, U3 = { a: R.unlock[0], b: R.unlock[1], c: R.unlock[2] };
+  return `<div class="box"><h3>${t('rules')}</h3><ol>
+    <li>${t('ru1', { a: R.amounts.map(num).join(', '), c: num(R.capTon) })}</li>
+    <li>${t('ru2', { p: int(R.pool), t: R.tiers.map((x) => '×' + num(1 + x.mult)).join(', ') })}</li>
+    <li>${t('ru3')}</li><li>${t('ru4')}</li><li>${t('ru5', { d: span(R.idleDays) })}</li><li>${t('ru6', U3)}</li></ol></div><div class="disc">${t('disc')}</div>`;
+}
+const safe = (name, fn) => { try { return fn(); } catch (e) { report('render ' + name + ': ' + (e && (e.stack || e.message) || e)); return ''; } };
+function render() {
+  if (!S) return; paintHead();
+  const best = Math.max.apply(null, S.rules.tiers.map((x) => x.mult)) + 1;
+  $('#main').innerHTML = `<div class="hero"><div class="coin"><img src="coin.png" alt="CROWN"></div><div class="kick">${t('kick')}</div><div><span class="rtag">${t('round')}</span></div><h1>${t('h1')}</h1><p class="sub">${t('sub', { b: num(best), x: maxPct() })}</p></div>
+    ${safe('r1', r1Box)}${safe('pool', poolBox)}${safe('live', liveBox)}${safe('mine', mine)}${safe('offers', offers)}${safe('extras', extras)}${safe('tasks', tasksBox)}${safe('friends', friendsBox)}${safe('rules', rulesBox)}`;
+  tick();
+}
+function setTiles(prefix, until) {
+  const d = Math.max(0, Math.floor((until - Date.now()) / 1000));
+  const v = { d: Math.floor(d / 86400), h: Math.floor(d % 86400 / 3600), m: Math.floor(d % 3600 / 60), s: d % 60 };
+  for (const k in v) { const e = document.getElementById(prefix + '-' + k); if (e) e.textContent = String(v[k]).padStart(2, '0'); }
+}
+function tick() {
+  if (!S) return;
+  const pe = document.getElementById('pleft');
+  if (pe && S.pending) { const d = Math.max(0, Math.floor((S.pending.expires_at - Date.now()) / 1000)); pe.textContent = Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0'); }
+  if (S.live && S.event.idle_at && !S.event.ended) setTiles('ie', S.event.idle_at);
+  const p = S.part; if (p && p.status === 'hold' && S.event.ended) { const nx = p.tranches.find((x) => x.status === 'wait'); if (nx) { setTiles('cd', nx.at); if (Date.now() >= nx.at && Date.now() - (tick.at || 0) > 20000) { tick.at = Date.now(); load(); } } }
+  document.querySelectorAll('.ft[data-at]').forEach((e) => { e.textContent = ago(+e.dataset.at); });
+}
+setInterval(tick, 1000);
+async function load() {
+  try {
+    const s = await api('state', { wallet: tc && tc.account ? tc.account.address : '' });
+    if (s && s.ok) {
+      if (S && (waiting || S.pending) && !s.pending && s.part && (!S.part || s.part.ton > S.part.ton)) { waiting = false; hap('ok'); confetti(); toast(t('tOk')); }
+      if (!s.pending && S && S.pending) waiting = false;
+      const keep = $('#app').scrollTop; S = s; render(); $('#app').scrollTop = keep;
+    } else { paintHead(); $('#main').innerHTML = `<div class="box" style="margin-top:70px;text-align:center"><h3>${t('soon')}</h3><p style="margin:0">${t(s && s.error === 'auth' ? 'soonTg' : 'soonClosed')}</p></div>`; }
+  } catch (e) { report('load: ' + (e && e.message)); }
+}
+let busy = false;
+async function buy(ton) {
+  if (busy) return; busy = true; hap('medium');
+  try {
+    const acc = tc ? await waitWallet() : null; if (!acc) return;
+    const r = await api('buy', { wallet: acc.address, ton }); if (!r.ok) return err(r);
+    waiting = true; render();
+    try { await tc.sendTransaction(r.tx); } catch (e) { waiting = false; try { await api('cancel'); } catch (x) {} toast(t('tCancel')); }
+    load();
+  } catch (e) { toast(t('tErr')); } finally { busy = false; }
+}
+document.addEventListener('click', async (e) => {
+  const bb = e.target.closest('[data-buy]'); if (bb) return buy(Number(bb.dataset.buy));
+  if (e.target.closest('#lang')) { lang = lang === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('hold_lang', lang); } catch (x) {} try { tc.uiOptions = { language: lang }; } catch (x) {} hap('light'); return S ? render() : load(); }
+  if (e.target.closest('[data-r1]')) { location.href = 'index.html?r1=1' + location.hash; return; }
+  const x = e.target.closest('[data-ext]'); if (x) { try { tgw.openLink(x.dataset.ext); } catch (z) { window.open(x.dataset.ext, '_blank'); } return; }
+  const o = e.target.closest('[data-open]'); if (o) {
+    hap('light'); const u = o.dataset.open;
+    if (o.dataset.kind === 'visit') { try { await api('visit', { key: o.dataset.key }); } catch (z) {} try { tgw.openLink(u); } catch (z) { window.open(u, '_blank'); } return; }
+    try { tgw.openTelegramLink(u); } catch (z) { window.open(u, '_blank'); } return;
+  }
+  const k = e.target.closest('[data-task]'); if (k) { const r = await api('task', { key: k.dataset.task }); if (r.ok) { hap('ok'); toast(t('tTask')); load(); } else err(r); return; }
+  const c = e.target.closest('[data-claim]'); if (c) { if (c.disabled) return; c.disabled = true; const r = await api('claim', { n: +c.dataset.claim }); if (r.ok) { hap('ok'); if (!r.again) confetti(); toast(t('tClaim', { n: num(r.total) })); } else err(r); return load(); }
+  if (e.target.closest('#rcopy') || e.target.closest('#rl')) { try { await navigator.clipboard.writeText(S.me.link); } catch (z) {} const b = $('#rcopy'); b.textContent = t('copied'); hap('ok'); toast(t('tLink')); setTimeout(() => { b.textContent = t('copy'); }, 2000); return; }
+  if (e.target.closest('#rshare')) { const u = 'https://t.me/share/url?url=' + encodeURIComponent(S.me.link) + '&text=' + encodeURIComponent(t('shareT')); try { tgw.openTelegramLink(u); } catch (z) { window.open(u, '_blank'); } return; }
+  if (e.target.closest('#cancel')) { waiting = false; try { await api('cancel'); } catch (z) {} return load(); }
+});
+const fx = $('#fx'), g = fx.getContext('2d'); let W = 0, H = 0, conf = [];
+const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size() { const r = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; fx.width = W * r; fx.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); }
+size(); addEventListener('resize', size);
+function confetti() { if (calm) return; const cols = ['#f7e2a0', '#e9c46a', '#fff', '#7fd9a4', '#be9cf5']; for (let i = 0; i < 120; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 1.9, sp = 5 + Math.random() * 9; conf.push({ x: W / 2, y: H * .6, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3 + Math.random() * 4, c: cols[i % cols.length], life: 1, rot: Math.random() * 6 }); } }
+function frame() { requestAnimationFrame(frame); if (!conf.length) return; g.clearRect(0, 0, W, H); conf = conf.filter((c) => c.life > 0); for (const c of conf) { c.vy += .28; c.vx *= .99; c.x += c.vx; c.y += c.vy; c.rot += .2; c.life -= .008; g.globalAlpha = Math.max(0, c.life); g.fillStyle = c.c; g.save(); g.translate(c.x, c.y); g.rotate(c.rot); g.fillRect(-c.r / 2, -c.r / 2, c.r, c.r * 1.6); g.restore(); } g.globalAlpha = 1; if (!conf.length) g.clearRect(0, 0, W, H); }
+requestAnimationFrame(frame);
+window.__r2mock = (s) => { S = s; render(); };   // для скриншотов без Telegram
+load(); setInterval(load, 8000);
+})();
+</script>
+<script src="consent18.js?v=20261204" charset="utf-8" defer></script>
+</body>
+</html>
