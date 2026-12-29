@@ -401,6 +401,10 @@ http.createServer(async (req, res) => {
 
 refreshRate(); setInterval(refreshRate, 60000);
 setInterval(() => watch(), 20000);
+// TG-LINKS 29.12 (Олег): канал и чат под картинкой /start
+const TG_LINKS = {"ru":["Канал","Чат"],"uk":["Канал","Чат"],"en":["Channel","Chat"],"es":["Canal","Chat"],"pt":["Canal","Chat"],"de":["Kanal","Chat"],"tr":["Kanal","Sohbet"],"id":["Kanal","Obrolan"],"vi":["Kênh","Trò chuyện"],"zh":["频道","聊天"],"ja":["チャンネル","チャット"],"ko":["채널","채팅"],"hi":["चैनल","चैट"],"ar":["القناة","الدردشة"]};
+const tgLinks = (l) => { const x = TG_LINKS[l] || TG_LINKS.en; return [{ text: '📢 ' + x[0], url: 'https://t.me/hificrownville' }, { text: '💬 ' + x[1], url: 'https://t.me/chathificrownville' }]; };
+const tgLang = (c) => { const l = String(c || '').slice(0, 2).toLowerCase(); return !l || l === 'be' || l === 'kk' ? 'ru' : l; };
 // ── свой бот аирдропа: /start (в том числе по ссылке друга), кнопка открытия, меню ──
 const BOT_NAME = ENV.BOT_NAME || 'NewCrownAirdropBot';
 const isRu = (l) => /^(ru|uk|be|kk)/i.test(l || '');
@@ -489,7 +493,7 @@ async function onUpdate(up) {
     const cap2 = ru
       ? '👑 CROWN Holders Airdrop, раунд 2\n\nКупите CROWN на 2, 5 или 10 GRAM, держите и получите ×2, ×2,1 или ×2,25 по токенам из пула 250 000 CROWN. Бонус открывается тремя частями: через 3, 7 и 14 дней после завершения раунда.'
       : '👑 CROWN Holders Airdrop, round 2\n\nBuy CROWN for 2, 5 or 10 GRAM, hold it and get ×2, ×2.1 or ×2.25 in tokens from the 250,000 CROWN pool. The bonus unlocks in three parts: 3, 7 and 14 days after the round ends.';
-    return tg('sendMessage', { chat_id: u.id, text: cap2, reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть раунд 2' : 'Open round 2', web_app: { url: R2_URL } }], [{ text: ru ? 'Раунд 1: мой бонус' : 'Round 1: my bonus', web_app: { url: BASE_URL } }]] } });
+    return tg('sendMessage', { chat_id: u.id, text: cap2, reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть раунд 2' : 'Open round 2', web_app: { url: R2_URL } }], [{ text: ru ? 'Раунд 1: мой бонус' : 'Round 1: my bonus', web_app: { url: BASE_URL } }], tgLinks(tgLang(u.lang))] } });
   }
   if (/^\/help(@\w+)?$/i.test(text.trim())) return tg('sendMessage', { chat_id: u.id, text: ru ? HELP.ru : HELP.en, reply_markup: open });
   if (/^\/ref(@\w+)?$/i.test(text.trim())) {
@@ -502,7 +506,7 @@ async function onUpdate(up) {
   const cap = ru
     ? 'CROWN Holders Airdrop\n\nКупите CROWN, не продавайте, и получите столько же сверху из пула бонусов. Чем раньше вы вошли, тем раньше заберёте бонус.'
     : 'CROWN Holders Airdrop\n\nBuy CROWN, hold it, and get the same amount on top from the bonus pool. The earlier you join, the sooner you claim your bonus.';
-  return tg('sendMessage', { chat_id: u.id, text: cap, reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть Airdrop' : 'Open Airdrop', web_app: { url: BASE_URL } }]] } });
+  return tg('sendMessage', { chat_id: u.id, text: cap, reply_markup: { inline_keyboard: [[{ text: ru ? 'Открыть Airdrop' : 'Open Airdrop', web_app: { url: BASE_URL } }], tgLinks(tgLang(u.lang))] } });
 }
 const WIDGET = makeWidget({ tg, log, DIR, BOT_TOKEN, OWNER_TG, BASE_URL, R2_URL, TOKEN: JETTON });
 setTimeout(() => WIDGET.tick(), 20000);
